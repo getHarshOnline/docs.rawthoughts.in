@@ -1,5 +1,6 @@
 ---
 title: "Gazette architecture"
+description: "Gazette publishes a body of thought from the whole to its parts, and makes that structure what readers, search, feeds, JSON-LD and llms.txt index."
 ---
 
 <a id="gazette&#45;architecture"></a>

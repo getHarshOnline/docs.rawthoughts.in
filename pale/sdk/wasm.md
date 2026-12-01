@@ -1,5 +1,6 @@
 ---
 title: "PaleWasm"
+description: "@rtepl/pale-wasm is the WebAssembly SDK."
 ---
 
 <a id="palewasm"></a>

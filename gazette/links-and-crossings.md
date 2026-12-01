@@ -1,5 +1,6 @@
 ---
 title: "Links and crossings"
+description: "A crossing exists because a thought often continues in another inquiry: a link to another configured publication lets the reader follow it there without losing the argument they came from."
 ---
 
 <a id="links&#45;and&#45;crossings"></a>

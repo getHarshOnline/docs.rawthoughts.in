@@ -1,5 +1,6 @@
 ---
 title: "Public routes"
+description: "A page’s readable content.slug combines with its publication’s routing rules and editorial placement to give it a public address."
 ---
 
 <a id="public&#45;routes"></a>
@@ -70,6 +71,17 @@ Use `aliases` for old addresses on the same site and `mirrors` for a redirect on
 Rendering a mirror needs a configured alias template\. Its `MirrorModel` has `content`, `canonical_site`, serving `site` and `url`, and `route.canonical_url`\. The mirror also gets the serving site's `presentation`: Theme, palette, capability outcomes, compiled resources/modules and interaction/search bindings\. Gazette uses their configuration rather than deriving those choices from the Theme's identity\. Same\-site aliases get the full page model\. `model.json` stores mirror values under `mirrors`, keyed by output path\.
 
 A site can render only mirrors\. Search, feeds, sitemap, JSON\-LD and `llms.txt` do not list those redirects as pages\. Excluding the canonical object also excludes its mirrors\. Check the deployed redirect separately from the local render\.
+
+## Old routes to independent sites {#old-routes-to-independent-sites}
+
+Set `external_redirects` on the publication whose old address readers still use:
+
+```toml
+[brands.publications.external_redirects]
+"/old-community/" = "https://community.example/"
+```
+
+The source is a directory route below the site root\. The destination is an HTTPS directory on another DNS host\. Gazette emits the selected alias template with the destination as its canonical and refresh target\. The external destination has no content identity in the site's graph, search, feeds or sitemap\. Output collisions fail the build\. The host determines the HTTP status and slash handling\.
 
 ## Syndicated bodies {#syndicated-bodies}
 

@@ -1,5 +1,6 @@
 ---
 title: "Markdown"
+description: "Gazette uses Comrak 0.54.0 to parse publication Markdown and developer manuals."
 ---
 
 <a id="markdown&#45;boundaries"></a>

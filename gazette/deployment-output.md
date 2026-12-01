@@ -1,5 +1,6 @@
 ---
 title: "Preparing deployment files"
+description: "Gazette prepares deployment files inside the same bounded output tree as pages, resources and discovery documents."
 ---
 
 <a id="preparing&#45;deployment&#45;files"></a>
@@ -43,7 +44,7 @@ These directives request crawler behavior\. They do not make content private or 
 terms = { path = '/terms/', tdm_reservation = true }
 ```
 
-`path` is the site\-relative route of the publication's terms page, beginning with `/`\. Gazette joins it to the production `public_base_url`, so preview output still names the published terms\. It inherits like `robots`, and a site can override either field\. Any declared `terms` adds the address to [JSON\-LD](/gazette/json-ld#projection-contract) as `usageInfo`\. With `tdm_reservation = true`, Gazette also writes `.well-known/tdmrep.json` with one rule, `[{"location":"/*","tdm-reservation":1,"tdm-policy":"<terms URL>"}]`, and adds a `presentation.discovery` entry where `kind` is `tdm-policy` and `url` is the terms address, so a Theme can emit the matching `<meta>` elements\. Omission emits none of these\.
+`path` is the site\-relative route of the publication's terms page, beginning with `/`\. Gazette joins it to the production `public_base_url`, so preview output still names the published terms\. For a site with [a legal pair](/gazette/workspace-publications#compose-owner-held-legal-copy-without-duplicating-it), omit `path` and Gazette uses its resolved Terms route, including any site override\. An explicit path must agree with that route\. Other sites supply the path explicitly and can override the inherited fields\. A resolved Terms URL adds the address to [JSON\-LD](/gazette/json-ld#projection-contract) as `usageInfo`\. With `tdm_reservation = true`, Gazette also writes `.well-known/tdmrep.json` with one rule, `[{"location":"/*","tdm-reservation":1,"tdm-policy":"<terms URL>"}]`, and adds a `presentation.discovery` entry where `kind` is `tdm-policy` and `url` is the terms address, so a Theme can emit the matching `<meta>` elements\. Without a legal pair or machine Terms declaration Gazette omits the Terms URL\. The TDM file and discovery entry require an explicit reservation\.
 
 A publication's [Mintlify documentation](/gazette/mintlify) applies the same reservation and crawler rules to its own host\. A TDM reservation states the publisher's terms for text and data mining\. Like crawler rules, it requests behaviour and does not restrict access to files\.
 

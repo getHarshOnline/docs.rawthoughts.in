@@ -1,5 +1,6 @@
 ---
 title: "SDKs"
+description: "Embed Pale to compile workspace documents, look up the configuration that applies and compare proposed edits."
 ---
 
 <a id="sdks"></a>

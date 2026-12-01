@@ -1,5 +1,6 @@
 ---
 title: "VS Code integration"
+description: "Gazette meets each actor where it works, with the same publication model behind every mode: a person writing in an editor arrives through the language server, an agent helping in Claude Code or Codex through the MCP server and its skill, and a build or integration through the command line and SDKs."
 ---
 
 <a id="vs&#45;code&#45;integration"></a>

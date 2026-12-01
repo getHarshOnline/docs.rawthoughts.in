@@ -1,5 +1,6 @@
 ---
 title: "Recovery without guessing"
+description: "Inspect an interrupted operation before you repeat it."
 ---
 
 <a id="recovery&#45;without&#45;guessing"></a>

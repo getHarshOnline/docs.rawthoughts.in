@@ -18,7 +18,10 @@ title: "analytics"
 ## Type Aliases {#type-aliases}
 
 - [AnalyticsEvent](/gazette/javascript/analytics/type-aliases/AnalyticsEvent)
+- [AnalyticsEventArguments](/gazette/javascript/analytics/type-aliases/AnalyticsEventArguments)
 - [AnalyticsSubmission](/gazette/javascript/analytics/type-aliases/AnalyticsSubmission)
+- [PageEvent](/gazette/javascript/analytics/type-aliases/PageEvent)
+- [VideoMilestone](/gazette/javascript/analytics/type-aliases/VideoMilestone)
 
 ## Variables {#variables}
 

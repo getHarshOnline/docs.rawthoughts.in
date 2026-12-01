@@ -1,5 +1,6 @@
 ---
 title: "Interfaces"
+description: "Use the connection that fits your application."
 ---
 
 <a id="interfaces"></a>

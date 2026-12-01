@@ -1,5 +1,6 @@
 ---
 title: "Run a documentation generator"
+description: "When a library changes, its API reference needs to change with it."
 ---
 
 <a id="native&#45;documentation&#45;generator&#45;qualification"></a>

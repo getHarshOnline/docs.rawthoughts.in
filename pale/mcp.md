@@ -1,5 +1,6 @@
 ---
 title: "Pale MCP server"
+description: "Use pale-mcp when an agent in a coding session needs to know what a workspace configuration means before anyone edits it: what applies to this repository, what a proposed change would affect and why, and which files Pale would generate."
 ---
 
 <a id="pale&#45;mcp&#45;server"></a>

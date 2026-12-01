@@ -6,7 +6,7 @@ noindex: true
 ```md
 # Contributing to Weave
 
-Contributors will propose changes to this repository after accepting the contributor agreement below, and each change is held to the engineering standard that follows. Weave is not accepting outside contributions yet: the agreement and its acceptance mechanism need legal review before public contribution intake opens.
+Weave is not accepting outside contributions yet: the contributor agreement below and its acceptance mechanism need legal review before public contribution intake opens. From then, a contributor accepts that agreement before proposing a change. Each change is held to the engineering standard that follows.
 
 ## Contribution rights
 

@@ -1,5 +1,6 @@
 ---
 title: "PyPale"
+description: "PyPale (pypale) is the Python SDK."
 ---
 
 <a id="pypale"></a>

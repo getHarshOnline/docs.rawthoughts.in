@@ -1,5 +1,6 @@
 ---
 title: "Choose and read workspace sources"
+description: "Bind a project to source files, check which files Gazette will read, and inspect the parsed documents before you build."
 ---
 
 <a id="choose&#45;and&#45;read&#45;workspace&#45;sources"></a>

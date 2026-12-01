@@ -1,10 +1,11 @@
 ---
 title: "Instances"
+description: "Each organisation runs its own Weave instance, with a separate database, credentials, storage and keys."
 ---
 
 <a id="instances"></a>
 
-Each organisation would run its own Weave instance, with a separate database, credentials, storage and keys\. Organisations could exchange work while keeping their own decisions about what to take on and what to accept\. This is the deployment design; Weave's runtime, host applications and exchange protocol are not implemented\.
+Each organisation runs its own Weave instance, with a separate database, credentials, storage and keys\. Organisations exchange work while keeping their own decisions about what to take on and what to accept\. This is the deployment design; Weave's runtime, host applications and exchange protocol are not built yet\.
 
 ## One instance per tenant {#one-instance-per-tenant}
 
@@ -53,7 +54,7 @@ The directional contract connects independent responsibilities; it creates no pa
 
 TLS, caller authentication and an occurrence signature answer different questions\. Occurrence identity includes the origin instance, origin incarnation or producer epoch, immutable occurrence ID and canonical content digest\. A retry keeps that identity\. Reusing it with changed bytes must fail, and missed occurrences must be recoverable\. An HTTP retry key cannot replace it\.
 
-If a notification is lost, the destination would recover the missing occurrence at its origin before deciding whether to accept it\. The wire format, proof of the sender’s identity and recovery behaviour still need design and testing\. There is no endpoint or deployment recipe to follow yet\. For what each participant owes, return to [the relationship example](https://rawthoughts.in/weave/relationships-and-mandates/#agreeing-the-next-piece-of-work)\.
+If a notification is lost, the destination recovers the missing occurrence at its origin before deciding whether to accept it\. The wire format, proof of the sender’s identity and recovery behaviour are still to be designed and tested, so there is no endpoint or deployment recipe to follow yet\. For what each participant owes, return to [the relationship example](https://rawthoughts.in/weave/relationships-and-mandates/#agreeing-the-next-piece-of-work)\.
 
 ## Sameness is a claim, never a merge {#sameness-is-a-claim-never-a-merge}
 
@@ -79,6 +80,6 @@ An explicit no\-auth profile would remove the authentication gate\. It would sti
 
 Buzz conversation and Pale federation can carry references without gaining authority over Weave's records\. Room or network membership does not admit work\. Removing an integration must preserve records and leave uncertain results available for reconciliation\.
 
-HTTPS is the provisional first exchange carrier until that comparison is finished\. Pale's planned federation between people uses Nostr through the owner's relay; transport between one person's machines remains to be chosen\. Buzz uses Nostr for conversation under its own identity and access rules\. The signed inner occurrence keeps its identity and owner even if another selected carrier transports it; standalone Weave requires neither Pale nor Buzz\.
+As above, HTTPS carries the exchange for now, until the [carrier comparison](#sameness-is-a-claim-never-a-merge) is finished\. Pale's planned federation between people uses Nostr through the owner's relay; transport between one person's machines remains to be chosen\. Buzz uses Nostr for conversation under its own identity and access rules\. The signed inner occurrence keeps its identity and owner even if another selected carrier transports it; standalone Weave requires neither Pale nor Buzz\.
 
 Continue to [command recovery](/weave/concepts#every-command-ends-in-one-of-four-outcomes), or return to [Weave](/weave/overview)\.

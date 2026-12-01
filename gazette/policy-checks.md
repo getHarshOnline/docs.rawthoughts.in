@@ -1,5 +1,6 @@
 ---
 title: "Configured policy checks"
+description: "Run a checker you configure against a candidate review or against the complete rendered files."
 ---
 
 <a id="configured&#45;policy&#45;checks"></a>

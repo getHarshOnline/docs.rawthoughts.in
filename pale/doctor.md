@@ -1,5 +1,6 @@
 ---
 title: "Diagnose a local installation"
+description: "pale doctor reports what it can establish from the compiled executable, an explicitly selected workspace and the machine's declared bindings."
 ---
 
 <a id="diagnose&#45;a&#45;local&#45;installation"></a>

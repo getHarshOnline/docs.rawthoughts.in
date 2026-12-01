@@ -1,5 +1,6 @@
 ---
 title: "Pale architecture"
+description: "Every coding tool asks for permissions and context at each step, and the same rules end up repeated in every session."
 ---
 
 <a id="pale&#45;architecture"></a>

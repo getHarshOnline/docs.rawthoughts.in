@@ -1,5 +1,6 @@
 ---
 title: "Releasing"
+description: "Release the generated files the publishers approved."
 ---
 
 <a id="releasing"></a>

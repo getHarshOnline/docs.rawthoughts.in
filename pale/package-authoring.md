@@ -1,5 +1,6 @@
 ---
 title: "Select and author Package resources"
+description: "Write a Package when several projects need the same role, procedure or policy."
 ---
 
 <a id="select&#45;and&#45;author&#45;package&#45;resources"></a>

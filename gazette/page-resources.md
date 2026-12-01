@@ -1,5 +1,6 @@
 ---
 title: "Page packages and page-local resources"
+description: "Give a publication page its own stylesheet, browser module, font or image."
 ---
 
 <a id="page&#45;packages&#45;and&#45;page&#45;local&#45;resources"></a>

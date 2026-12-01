@@ -1,5 +1,6 @@
 ---
 title: "Workspace compilation"
+description: "A workspace is the configuration that declares one publication or several connected ones: their sites, brands, content sources and Themes, in a root gazette.toml plus any files it lists under includes."
 ---
 
 <a id="workspace&#45;compilation"></a>

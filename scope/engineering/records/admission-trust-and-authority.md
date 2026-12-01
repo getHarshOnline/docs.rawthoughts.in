@@ -1,10 +1,11 @@
 ---
 title: "Admission, trust and authority"
+description: "This page sketches the fields of Scope's standalone admission roots, recovery policies and proofs, resource-owner trust records, caller grants, request admissions, revocations, authority checkpoints, the internal durable-state checkpoint, and the one mutation request and receipt through which all of them are written."
 ---
 
 <a id="admission&#45;trust&#45;and&#45;authority"></a>
 
-Standalone admission roots, recovery policies and proofs, resource\-owner trust records, caller grants, request admissions, revocations, authority checkpoints, the internal durable\-state checkpoint, and the one mutation request and receipt through which all of them are written\. The rules are on [Admission and trust](/scope/engineering/admission-and-trust)\.
+This page sketches the fields of Scope's standalone admission roots, recovery policies and proofs, resource\-owner trust records, caller grants, request admissions, revocations, authority checkpoints, the internal durable\-state checkpoint, and the one mutation request and receipt through which all of them are written\. The rules are on [Admission and trust](/scope/engineering/admission-and-trust)\.
 
 ```text
 ScopeAdmissionAuthorityRootV1

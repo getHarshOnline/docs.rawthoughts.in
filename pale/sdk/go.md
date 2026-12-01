@@ -1,5 +1,6 @@
 ---
 title: "PaleGo"
+description: "PaleGo is the Go SDK for Pale."
 ---
 
 <a id="palego"></a>

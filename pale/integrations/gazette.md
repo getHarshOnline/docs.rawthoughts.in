@@ -1,5 +1,6 @@
 ---
 title: "Gazette integration"
+description: "Convert Gazette's native render result into the receipt used by Pale's publication checks."
 ---
 
 <a id="gazette&#45;integration"></a>

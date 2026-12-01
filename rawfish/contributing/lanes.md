@@ -1,12 +1,13 @@
 ---
 title: "Extending RawFish"
+description: "Add a lane when a decision needs different scenario fields, groups or report questions."
 ---
 
 <a id="extending&#45;rawfish"></a>
 
 Add a lane when a decision needs different scenario fields, groups or report questions\. Reuse the cockpit and generic API; implement the lane's interpretation behind an adapter\. In this prototype, adding a distinct lane also requires frontend changes because Launch and the run store still branch on the three known lane ids\.
 
-The [architecture](/rawfish/architecture) explains the shared lifecycle\. Manifest\-only extension is a [rebuild target](/rawfish/rebuild-target), not current behavior\.
+The [architecture](/rawfish/architecture) explains the shared lifecycle, and extension through manifests alone is a [rebuild target](/rawfish/rebuild-target)\.
 
 ## Inspect an existing adapter {#inspect-an-existing-adapter}
 

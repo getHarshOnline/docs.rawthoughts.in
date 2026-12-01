@@ -1,5 +1,6 @@
 ---
 title: "Package source bundles"
+description: "Use a source bundle when another checkout or host needs Pale's Package methods."
 ---
 
 <a id="package&#45;source&#45;bundles"></a>

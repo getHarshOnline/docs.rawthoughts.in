@@ -1,5 +1,6 @@
 ---
 title: "Pale A2A interface"
+description: "Use this interface when Pale hands one task it has checked and authorised to an agent system someone else operates."
 ---
 
 <a id="pale&#45;a2a&#45;interface"></a>

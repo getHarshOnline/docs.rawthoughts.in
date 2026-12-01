@@ -1,5 +1,6 @@
 ---
 title: "Pale ACP conductor"
+description: "Use pale-acp when a coding session runs through Pale: each call conducts one turn with an established coding agent over stable ACP v1, and the caller supplies the already-connected stdio byte streams."
 ---
 
 <a id="pale&#45;acp&#45;conductor"></a>

@@ -1,5 +1,6 @@
 ---
 title: "Source layout"
+description: "Change compiler behavior in the engine, host behavior in an integration and shared procedures in a Package."
 ---
 
 <a id="source&#45;layout"></a>

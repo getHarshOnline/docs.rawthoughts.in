@@ -1,5 +1,6 @@
 ---
 title: "Write with Gazette in VS Code"
+description: "Gazette checks the pages and configuration of a publication while you write."
 ---
 
 <a id="write&#45;with&#45;gazette&#45;in&#45;vs&#45;code"></a>

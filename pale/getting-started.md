@@ -1,5 +1,6 @@
 ---
 title: "Getting started"
+description: "Build pale from the repository, then use its built-in path computation to check the executable."
 ---
 
 <a id="getting&#45;started"></a>

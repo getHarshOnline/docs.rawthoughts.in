@@ -6,6 +6,30 @@ title: "Interface: AnalyticsConfiguration"
 
 ## Properties {#properties}
 
+### campaign? {#campaign}
+
+> `optional` **campaign?**: \{ `content`: `string`; `medium`: `string`; `name`: `string`; `source`: `string`; \}
+
+Fixed public campaign labels selected from the publication's declared links\.
+
+#### content {#gazette-anchor-content}
+
+> **content**: `string`
+
+#### medium {#medium}
+
+> **medium**: `string`
+
+#### name {#name}
+
+> **name**: `string`
+
+#### source {#source}
+
+> **source**: `string`
+
+-----
+
 ### loadTimeoutMs? {#loadtimeoutms}
 
 > `optional` **loadTimeoutMs?**: `number`

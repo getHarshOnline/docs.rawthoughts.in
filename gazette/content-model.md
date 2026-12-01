@@ -1,5 +1,6 @@
 ---
 title: "Shared content structure"
+description: "Gazette gives each piece of writing an ID, a home site and a place in the structure of the thought it belongs to."
 ---
 
 <a id="shared&#45;content&#45;structure"></a>

@@ -1,5 +1,6 @@
 ---
 title: "Feeds"
+description: "Generate Atom 1.0, RSS 2.0 or JSON Feed 1.1 from the same resolved pages that supply the Theme, search and JSON-LD."
 ---
 
 <a id="feeds&#45;from&#45;retained&#45;publication&#45;pages"></a>

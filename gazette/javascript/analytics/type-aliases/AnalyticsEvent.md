@@ -4,6 +4,6 @@ title: "Type Alias: AnalyticsEvent"
 
 <a id="type&#45;alias&#45;analyticsevent"></a>
 
-> **AnalyticsEvent** \= `"content_view"` \| `"cross_site_navigate"` \| `"cta_view"` \| `"cta_click"` \| `"intake_start"` \| `"subscribe_start"` \| `"discussion_open"`
+> **AnalyticsEvent** \= [`PageEvent`](/gazette/javascript/analytics/type-aliases/PageEvent) \| `"read_depth"` \| `"video_open"` \| `"video_start"` \| `"video_progress"` \| `"video_complete"`
 
 The owner\-held semantic vocabulary, not automatic DOM instrumentation\.

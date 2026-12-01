@@ -1,5 +1,6 @@
 ---
 title: "Commands, storage and recovery"
+description: "One relational database, SQLite or PostgreSQL, owns an instance's records, history, command results and outbox."
 ---
 
 <a id="commands&#45;storage&#45;and&#45;recovery"></a>
@@ -8,7 +9,7 @@ One relational database, SQLite or PostgreSQL, owns an instance's records, histo
 
 ## One store owns the durable state {#one-store-owns-the-durable-state}
 
-The adopter chooses SQLite or PostgreSQL and supplies the connection; the first vertical will prove PostgreSQL\. A store port keeps the application independent of database details; it is not a promise that arbitrary databases can preserve Weave's rules, and each supported database must pass the store's cases below\. There is no separate canonical graph, event, history or business store\. The kernel answers graph questions over the relational store, and a graph database such as Memgraph enters only if engineering strictly requires it, as a rebuildable view rather than a second home for records\. If Twenty is selected as a client or host, it supplies neither Weave's runtime nor the store, and no decision reads a value people can edit there\.
+The adopter chooses SQLite or PostgreSQL and supplies the connection\. PostgreSQL is the first store to exercise\. The store port keeps the application independent of database details, and every supported database must pass the cases below\. The record, graph relationships, events and history all have one home in the relational store\. The kernel answers graph queries from there\. If engineering calls for a graph database such as Memgraph, it will hold a rebuildable view\. If selected, Twenty can act as a client or host\. Weave keeps its own runtime and store, and its decisions cannot read values people can edit in Twenty\.
 
 Stable identities, definition bindings, record and relation revisions, commands, occurrences, commit receipts and outbox entries use normalised tables\. Definition\-declared fields use validated JSON, JSONB on PostgreSQL, with declared generated or expression indexes where qualified\. This is neither an entity\-attribute\-value model nor one table per domain\.
 
@@ -42,7 +43,7 @@ An incoming integration change also binds its acting record and Weave identity, 
 
 Replay identity has two parts\. A selector finds the original command: the destination instance, the acting identity, the operation and an opaque command key the caller supplies\. A digest of the canonical command must then match it: the targets, inputs, expected revisions, the caller's time constraints and causal references\. Transport claims that a retry may refresh, such as expiry, a signature nonce or a tracing identifier, sit outside both, and so does the instant at which Weave evaluated the command\. The definition version recorded with the original command governs its replay, so a later activation or retirement cannot make a key name a different command\. Two deliberately identical commands carry two keys and remain two commands\. A timeout triggers a lookup under that identity, not a newly identified request\.
 
-Every outcome is final for its key\. An exact replay returns the original result, a refusal included, even if the blocker has since cleared or another permitted command later advanced the record\. Changed content under a used key is refused as a reused key and executes nothing; it is not a conflict, because rereading cannot repair a reused key\. A caller that tries again after a refusal sends a new command under a new key and references the refused one\. This matters most for callers that retry by themselves: a relayed approval redelivered after its blocker cleared, an orchestrator that has already settled an operation as not applied, or another instance repeating a wake\. None of them can turn an earlier refusal into a commit nobody made again\. Because a refusal holds its key permanently, its record carries references to what was missing rather than copies of the content it judged\.
+Every outcome is final for its key\. An exact replay returns the original result, a refusal included, even if the blocker has since cleared or another permitted command later advanced the record\. Changed content under a used key is refused as a reused key and executes nothing; it is not a conflict, because rereading cannot repair a reused key\. A caller that tries again after a refusal sends a new command under a new key and references the refused one\. This matters most for callers that retry by themselves: a relayed approval redelivered after its blocker cleared, an orchestrator that has already settled an operation as not applied, or another instance repeating a wake\. None of them can turn an earlier refusal into a commit when nobody has sent the command again under a new key\. Because a refusal holds its key permanently, its record carries references to what was missing rather than copies of the content it judged\.
 
 A caller whose access has since been revoked can still replay its own earlier command\. It learns only which outcome the command reached \(committed, refused, conflicted or unknown\), so it does not send the change again, and it receives no record content it can no longer read\.
 
@@ -55,7 +56,7 @@ A refusal names the missing condition through the originating surface and leaves
 Every occurrence a consumer may need is written with the change that produced it\. Recovery includes deleted records\. Each occurrence preserves actor, trigger and workflow references\. The outbox includes:
 
 - Permission, assignment or an attempt accepted for dispatch, before dispatch happens\.
-- The terminal outcome of a person, tool or other Weave record executing through Weave; this is not a model hosted by the engine\.
+- The terminal outcome of a person, tool or other Weave record executing through Weave; the engine hosts no model of its own\.
 - Cancellation, recovery and disposition\.
 - A parent's acceptance or rejection after its current\-state checks\.
 - Ordinary committed changes for which consumers may subscribe\.
@@ -88,4 +89,4 @@ A working database connection or a successful write does not show that an instan
 
 The store must pass guarded\-command and read\-set concurrency cases, atomic outbox checks, independent read\-back, complete\-instance backup and restore, definition\-pinned schema evolution, decommissioning and unknown\-effect recovery\. The relational store alone must preserve schedules, events, outbox rows, idempotency and the concurrency facts needed to recover without an outside queue\.
 
-Review permissions, locks and constraints at the actual store boundary, rehearse changes on disposable data, and confirm the result independently\. Release, deployment, admission by an orchestrator and activation are separate lifecycles\. An unsupported downgrade requires a tested restore or reviewed forward repair, never a claimed rollback that cannot restore the state\. Initial records are fresh native data\.
+Review permissions, locks and constraints at the actual store boundary, rehearse changes on disposable data, and confirm the result independently\. Release, deployment, admission by an orchestrator and activation are separate lifecycles\. An unsupported downgrade requires a tested restore or reviewed forward repair, never a claimed rollback that cannot restore the state\. The first records are fresh native data\.

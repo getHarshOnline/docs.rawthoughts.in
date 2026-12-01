@@ -1,5 +1,6 @@
 ---
 title: "Store"
+description: "Gazette uses a SQLite journal for the workspace registry and release history."
 ---
 
 <a id="store"></a>

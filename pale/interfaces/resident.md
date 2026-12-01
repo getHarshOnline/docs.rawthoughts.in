@@ -1,5 +1,6 @@
 ---
 title: "Pale resident native host"
+description: "Use this Rust component to connect a Unix-domain socket listener to an assembled Pale resident service."
 ---
 
 <a id="pale&#45;resident&#45;native&#45;host"></a>

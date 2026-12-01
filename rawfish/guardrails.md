@@ -1,5 +1,6 @@
 ---
 title: "Guardrails"
+description: "RawFish rejects some operations and attaches warnings to others."
 ---
 
 <a id="guardrails"></a>

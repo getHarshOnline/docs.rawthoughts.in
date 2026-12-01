@@ -1,5 +1,6 @@
 ---
 title: "Theme contract reference"
+description: "A Theme template receives one page context containing the writing, resolved URLs, navigation and resources it needs to render."
 ---
 
 <a id="theme&#45;contract&#45;reference"></a>
@@ -83,6 +84,8 @@ Dependencies, includes, imports and inheritance resolve only in this virtual nam
 A Theme may declare default labels in its manifest’s `[chrome]` tables\. Use the [site chrome fields](/gazette/workspace-presentation#site-chrome-and-control-copy) for skip links, navigation, footer, search and settings, and `[chrome.regions]` for namespaced component copy\. Dependencies provide omitted labels; a dependent Theme, workspace or site can override individual phrases\. Gazette retains each label’s declaring package or configuration origin and rejects unresolved conflicts between dependency branches\.
 
 Themes cannot supply reading handoffs, no\-script content destinations or search\-control enablement through these defaults\. Those remain explicit workspace or site choices\. The compiled `presentation.chrome` contains the effective copy, and hosted components receive the same resolved region labels\.
+
+Each entry in `presentation.chrome.navigation` and `presentation.chrome.footer` carries `label`, an optional `key`, and a `destination`\. Native destinations carry `content` and `route`, with the serving address at `destination.route.url`\. External destinations carry `kind = "external"` and their validated HTTPS `url`\. Render an external destination as an ordinary anchor and apply content matching and current\-page indicators to native destinations\.
 
 ## Choose the template for one page {#exact-page-template-bindings}
 

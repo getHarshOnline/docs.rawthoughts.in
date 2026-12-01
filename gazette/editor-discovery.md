@@ -1,5 +1,6 @@
 ---
 title: "Discover editor sources"
+description: "Open the folder containing gazette.toml to get editor feedback for its configured publication."
 ---
 
 <a id="discover&#45;editor&#45;sources"></a>

@@ -1,5 +1,6 @@
 ---
 title: "Pale Scene"
+description: "@rtepl/pale-scene compiles Pale inspection results into renderer-neutral geometry for Node.js."
 ---
 
 <a id="pale&#45;scene"></a>

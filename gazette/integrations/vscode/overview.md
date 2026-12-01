@@ -1,5 +1,6 @@
 ---
 title: "Gazette editor integration"
+description: "Extend Gazette's VS Code client without duplicating compiler behavior."
 ---
 
 <a id="gazette&#45;editor&#45;integration"></a>

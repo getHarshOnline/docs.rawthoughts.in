@@ -1,10 +1,11 @@
 ---
 title: "Extending Weave"
+description: "A domain defines the records, relationships and actions an organisation needs."
 ---
 
 <a id="extending&#45;weave"></a>
 
-A domain defines the records, relationships and actions an organisation needs\. First\-party and adopter domains would use the same public SDK\. The SDK is the only way to extend Weave, and a first\-party domain gets no power an outside adopter lacks\. This chapter explains the extension design through an investigation's acceptance rule\. The SDK and Weave's runtime are not implemented, so there are no executable builders or package commands yet\.
+A domain defines the records, relationships and actions an organisation needs\. First\-party and adopter domains use the same public SDK\. It is the only way to extend Weave, and a first\-party domain gets no power an outside adopter lacks\. This chapter explains the extension design through an investigation's acceptance rule\. The SDK and Weave's runtime are not implemented, so there are no executable builders or package commands yet\.
 
 ## A domain is declared, compiled and installed {#a-domain-is-declared-compiled-and-installed}
 
@@ -16,7 +17,7 @@ Typed builders describe record types, fields, relations, operations, state chang
 
 ### Validate the definition {#validate-the-definition}
 
-The compiler primarily validates the surface the domain declares\. It checks types, dependencies, permitted effects and whether evaluation will terminate\. It rejects invalid or unsupported behaviour before installation\. The validated intermediate representation stays private\. Validation and ordering precede transactional application, so an invalid definition cannot partly change the store\. The validator is typed, with a closed field vocabulary; declared dependencies and explicit precedence determine the order of changes\. How installed definitions are cached remains open\.
+The compiler primarily validates the surface the domain declares\. It checks types, dependencies, permitted effects and whether evaluation will terminate\. It rejects invalid or unsupported behaviour before installation\. The validated intermediate representation stays private\. Validation and ordering precede transactional application, so an invalid definition cannot partly change the store\. The validator is typed, with a closed field vocabulary; declared dependencies and explicit precedence determine the order of changes\. Caching for installed definitions is still to be designed\.
 
 ### Install a version {#install-a-version}
 
@@ -67,11 +68,11 @@ Each record and relation revision names its immutable definition version and art
 
 Suppose a later investigation definition requires another piece of evidence\. It cannot retroactively invalidate an earlier acceptance\. Moving existing work to that version requires an authorised adoption command checked against the record's expected revision\. Mixed versions are normal; adopting many records is a resumable series of commands\.
 
-Retiring a version prevents new selection\. Its artifact, interpretation and history remain while revisions or receipts refer to it\. Definition adoption is separate from storage schema evolution\. Neither can silently reinterpret old data\.
+Retiring a version prevents new selection\. Its artifact, interpretation and history remain while revisions or receipts refer to it\. Archiving the artifact elsewhere does not lift that requirement\. Definition adoption is separate from storage schema evolution\. Neither can silently reinterpret old data\.
 
 A new definition version maps the names it changes explicitly\. A migration that leaves a record or field out does not delete it: an omitted record stays intact until an authorised lifecycle command ends or deletes it\.
 
-Archiving a referenced artifact elsewhere does not remove this retention requirement\. Lifecycle is one state axis among several, and constrained values are not database enums\. The store keeps universal identities and revisions in normalised tables and declared fields in validated JSONB with declared indexes\.
+Lifecycle is one state axis among several, and constrained values are not database enums\. The store keeps universal identities and revisions in normalised tables and declared fields in validated JSONB with declared indexes\.
 
 ## Policy revisions record what actually ran {#policy-revisions-record-what-actually-ran}
 

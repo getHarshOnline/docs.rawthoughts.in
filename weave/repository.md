@@ -1,20 +1,21 @@
 ---
 title: "Weave"
+description: "Agents decide far more often than people, and a record can change between the time an agent reads it and the time it writes."
 ---
 
 <a id="weave"></a>
 
-Agents decide far more often than people, so by the time one writes, what it read has usually changed, and the comments, findings and reasons that people and agents write to each other change with it\. Weave's design makes a read say what else to read, and a write is tried for what it affects before it is committed alone, made together with others or proposed to the owners\. Weave keeps the records the other RawThoughts products work from\. It is where an organisation keeps its decisions, owners, acceptance conditions and outcomes as records, so a person can set the direction with a short decision and the next agent picks up the direction from the records rather than from a long conversation\. [Radar](/weave/signals) proposes a direction or a finding, and a finding becomes work only when someone takes responsibility for it\. Any configured agent, on any accepted host and model, reads and writes the same records \([acting is a capability, not a kind](/weave/concepts#acting-is-a-capability-not-a-kind)\)\.
+Agents decide far more often than people, and a record can change between the time an agent reads it and the time it writes\. Weave is designed to give organisations of people and agents a shared record of work, relationships, decisions and outcomes\. A read identifies what else the caller must read\. Before a write, Weave checks what the change would affect and whether it can go through on its own, must go through with other changes or needs the owners’ approval\. A person can set direction with a short decision and the next agent can pick it up from the records\. [Radar](/weave/signals) proposes a direction or a finding for review\. A finding becomes work when someone takes responsibility for it\.
 
-It is a headless backend that does the jobs of a work tracker and a relationship manager together, the jobs Jira and Salesforce do separately, for organisations whose members include people and agents\. It serves tasks, goals, accounts and other CRM\-like records, parent and child work, comments and the relationships between them, in one record model with each change attributed to its actual actor\. It also serves components that look the same on every host surface: a chat room, a terminal, a web page or an agent's conversation renders the same window onto the same record under the same checks, and the components are not a separate browser application \([the component contract](/weave/interfaces#components-look-the-same-on-every-surface)\)\. Weave's design stands on its own: alone it is a headless Jira and Salesforce, a database of the organisation's records behind a capable interface\. With Pale, which can constitute roles and coordinate agents while Weave keeps the organisation's records, people and agents work inside one organisation and across several, each instance kept separate\.
+Weave combines the jobs of a work tracker and a relationship manager in a headless backend\. Tasks, goals, accounts, comments and relationships share one record model, with each change attributed to its actual actor\. The design lets a configured agent on an accepted host and model work from the same records \([acting is a capability](/weave/concepts#acting-is-a-capability-not-a-kind)\)\. A chat room, terminal, web page or agent conversation can [render the same record controls](/weave/interfaces#components-look-the-same-on-every-surface) under the same checks\. Weave is designed to run independently\. With Pale coordinating roles and agents, people and agents can work within one organisation and across several\. Weave still owns the records and keeps each organisation’s instance separate\.
 
 Weave is a RawThoughts project of RawThoughts Enterprises Private Limited \(RTEPL\)\.
 
-The repository holds six crates \(core, authoring, ports, application, the PostgreSQL adapter and the repository\-quality checks\), shared repository checks, a dependency manifest and licence files\. The problem in front is the first vertical: a service, record operations and the store that saves a change and recovers it\.
+The repository holds six crates: core, authoring, ports, application, the PostgreSQL adapter and the repository\-quality checks\. It also holds the dependency manifest, shared repository checks and licences\. The first working path needs a service, record operations and a PostgreSQL store that can save and recover a change\.
 
 ## Read the design {#read-the-design}
 
-The design is a standalone Rust engine with one relational store per instance, SQLite or PostgreSQL; the first vertical will prove PostgreSQL\. A graph database enters only if engineering strictly requires it, and until then the kernel answers graph questions over the relational store\. Weave runs as its own service, which Pale and other callers reach as clients, and inside Pale's process as a module; which one Pale uses is an engineering choice, and both keep the same commands and checks\. If Twenty is used, it is a client of that engine through Weave's interfaces, never Weave's runtime or store, and no decision reads a value people can edit in Twenty\.
+The design uses a standalone Rust engine and one relational store per instance\. PostgreSQL is the first store to exercise, with SQLite another option\. The kernel answers graph queries over that relational store unless an engineering need calls for a graph database\. Pale can reach Weave as a service or run it as a module in its own process\. Both routes use the same commands and checks, and Pale has not yet chosen between them\. If selected, Twenty connects as a client\. Weave keeps its own runtime and store, and its decisions cannot read values people can edit in Twenty\.
 
 Start with the [developer guide](/weave/overview)\. It explains records and commands, storage and recovery, queries, access, provider effects, domains and independent instances\. The [commercial\-work domain](/weave/commercial-work) supplies the first relationship and work model\. [Acceptance journeys](/weave/acceptance) preserve the positive, failure, concurrency and recovery cases each feature must eventually pass\.
 
@@ -28,7 +29,7 @@ The first proof is a complete standalone journey through public interfaces and a
 - [Pale](/weave/integrations/pale) and [Buzz](/weave/integrations/buzz) describe their integrations\. No mail, calendar or model provider is selected\.
 - [Contracts](/weave/contracts) and [tests](/weave/acceptance), which also lists the performance cases, keep emitted shapes, behavioural proof and measurement separate\.
 
-The intended package names are `weave-*` Rust components, `@rtepl/weave` for JavaScript/TypeScript, an RTEPL\-namespaced Python distribution imported as `weave`, and a Go module under RTEPL's getHarshOnline organisation\. No package is published, and a name here proves no registry availability\.
+The intended package names are `weave-*` Rust components, `@rtepl/weave` for JavaScript/TypeScript, an RTEPL\-namespaced Python distribution imported as `weave`, and a Go module under RTEPL's getHarshOnline organisation\. No package is published yet, and a name listed here may already be taken on its registry\.
 
 ## Build and check {#build-and-check}
 
@@ -42,7 +43,7 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --locked
 ```
 
-This builds the layered crates and runs the architecture test\. There is no entry point, working API, SDK or integration, and no database schema, migration, released contract or deployable product\.
+This builds the layered crates and runs the architecture test, which is all there is to run today\. The entry point, working API, SDKs, integrations, database schema, migrations and released contracts are the work in front, so nothing here deploys yet\.
 
 The architecture test uses the `rtepl-repository` Git dependency from [rtepl\-common](https://github.com/getHarshOnline/rtepl-common), pinned to an exact commit; Weave keeps its own small graph policy in [the test](/weave/source/tests/architecture/main-rs)\. Cargo fetches that commit on the first build\. Do not replace the pin with a sibling path dependency or commit a machine\-specific mapping\.
 

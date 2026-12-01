@@ -8,17 +8,15 @@ title: "Interface: AnalyticsController"
 
 ### event\(\) {#event}
 
-> **event**\(`name`: [`AnalyticsEvent`](/gazette/javascript/analytics/type-aliases/AnalyticsEvent), `coordinates`: [`AnalyticsCoordinates`](/gazette/javascript/analytics/interfaces/AnalyticsCoordinates)\): [`AnalyticsSubmission`](/gazette/javascript/analytics/type-aliases/AnalyticsSubmission)
+> **event**\(\.\.\.`args`: \[`name`: [`PageEvent`](/gazette/javascript/analytics/type-aliases/PageEvent), `coordinates`: [`AnalyticsCoordinates`](/gazette/javascript/analytics/interfaces/AnalyticsCoordinates) \& \{ `percent?`: `undefined`; `video?`: `undefined`; \}, `transport?`: \{ `onProcessed`: \(\) \=\> `void`; \}\] \| \[`name`: `"read_depth"`, `coordinates`: [`AnalyticsCoordinates`](/gazette/javascript/analytics/interfaces/AnalyticsCoordinates) \& \{ `percent`: [`VideoMilestone`](/gazette/javascript/analytics/type-aliases/VideoMilestone) \| `100`; `video?`: `undefined`; \}, `transport?`: \{ `onProcessed`: \(\) \=\> `void`; \}\] \| \[`name`: `"video_open"` \| `"video_start"` \| `"video_complete"`, `coordinates`: [`AnalyticsCoordinates`](/gazette/javascript/analytics/interfaces/AnalyticsCoordinates) \& \{ `percent?`: `undefined`; `video`: `string`; \}, `transport?`: \{ `onProcessed`: \(\) \=\> `void`; \}\] \| \[`name`: `"video_progress"`, `coordinates`: [`AnalyticsCoordinates`](/gazette/javascript/analytics/interfaces/AnalyticsCoordinates) \& \{ `percent`: [`VideoMilestone`](/gazette/javascript/analytics/type-aliases/VideoMilestone); `video`: `string`; \}, `transport?`: \{ `onProcessed`: \(\) \=\> `void`; \}\]\): [`AnalyticsSubmission`](/gazette/javascript/analytics/type-aliases/AnalyticsSubmission)
+
+onProcessed observes Google tag command completion\. The callback timeout is 500 ms\.
 
 #### Parameters {#parameters}
 
-<Heading level={5} id="name" className="scroll-mt-(--scroll-mt)">name</Heading>
+<Heading level={5} id="args" className="scroll-mt-(--scroll-mt)">args</Heading>
 
-[`AnalyticsEvent`](/gazette/javascript/analytics/type-aliases/AnalyticsEvent)
-
-<Heading level={5} id="coordinates" className="scroll-mt-(--scroll-mt)">coordinates</Heading>
-
-[`AnalyticsCoordinates`](/gazette/javascript/analytics/interfaces/AnalyticsCoordinates)
+\[`name`: [`PageEvent`](/gazette/javascript/analytics/type-aliases/PageEvent), `coordinates`: [`AnalyticsCoordinates`](/gazette/javascript/analytics/interfaces/AnalyticsCoordinates) \& \{ `percent?`: `undefined`; `video?`: `undefined`; \}, `transport?`: \{ `onProcessed`: \(\) \=\> `void`; \}\] \| \[`name`: `"read_depth"`, `coordinates`: [`AnalyticsCoordinates`](/gazette/javascript/analytics/interfaces/AnalyticsCoordinates) \& \{ `percent`: [`VideoMilestone`](/gazette/javascript/analytics/type-aliases/VideoMilestone) \| `100`; `video?`: `undefined`; \}, `transport?`: \{ `onProcessed`: \(\) \=\> `void`; \}\] \| \[`name`: `"video_open"` \| `"video_start"` \| `"video_complete"`, `coordinates`: [`AnalyticsCoordinates`](/gazette/javascript/analytics/interfaces/AnalyticsCoordinates) \& \{ `percent?`: `undefined`; `video`: `string`; \}, `transport?`: \{ `onProcessed`: \(\) \=\> `void`; \}\] \| \[`name`: `"video_progress"`, `coordinates`: [`AnalyticsCoordinates`](/gazette/javascript/analytics/interfaces/AnalyticsCoordinates) \& \{ `percent`: [`VideoMilestone`](/gazette/javascript/analytics/type-aliases/VideoMilestone); `video`: `string`; \}, `transport?`: \{ `onProcessed`: \(\) \=\> `void`; \}\]
 
 #### Returns {#returns}
 
@@ -28,9 +26,15 @@ title: "Interface: AnalyticsController"
 
 ### grant\(\) {#grant}
 
-> **grant**\(\): `Promise`\<[`AnalyticsStatus`](/gazette/javascript/analytics/interfaces/AnalyticsStatus)\>
+> **grant**\(`stillAllowed?`: \(\) \=\> `boolean`\): `Promise`\<[`AnalyticsStatus`](/gazette/javascript/analytics/interfaces/AnalyticsStatus)\>
 
-Explicit invocation by the Theme after consent; no UI/persistence policy inferred\.
+The Theme may recheck consent before the request and before configuring the loaded tag\.
+
+#### Parameters {#parameters-1}
+
+<Heading level={5} id="stillallowed" className="scroll-mt-(--scroll-mt)">stillAllowed?</Heading>
+
+\(\) \=\> `boolean`
 
 #### Returns {#returns-1}
 

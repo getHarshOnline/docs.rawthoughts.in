@@ -1,10 +1,11 @@
 ---
 title: "Resolving context and recording its use"
+description: "The task's owner signs a context requirement; an admitted caller sends a resolve request; Scope answers with a signed bundle; the bound bytes are read back with a read request; the caller reports what it used and Scope signs a receipt for the report."
 ---
 
 <a id="resolving&#45;context&#45;and&#45;recording&#45;its&#45;use"></a>
 
-The task's owner signs a context requirement; an admitted caller sends a resolve request; Scope answers with a signed bundle; the bound bytes are read back with a read request; the caller reports what it used and Scope receipts the report\. The rules are on [Episodes and use](/scope/engineering/episodes-and-use) and [Contracts](/scope/engineering/contracts)\.
+The task's owner signs a context requirement; an admitted caller sends a resolve request; Scope answers with a signed bundle; the bound bytes are read back with a read request; the caller reports what it used and Scope signs a receipt for the report\. The rules are on [Episodes and use](/scope/engineering/episodes-and-use) and [Contracts](/scope/engineering/contracts)\.
 
 The execution\-binding fields below illustrate the deferred execution branch\. Here `episode_identity` is a placeholder for the whole issuing contract, with no selected wire shape\. The independent schemas omit execution bindings and reject requests that supply them\. [Publication boundary](/scope/engineering/contracts)
 

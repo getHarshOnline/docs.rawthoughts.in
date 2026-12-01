@@ -1,10 +1,11 @@
 ---
 title: "RawFish"
+description: "RawFish is a local-first product for rehearsing a decision before anyone commits to it."
 ---
 
 <a id="rawfish"></a>
 
-RawFish rehearses what could follow from a decision before anyone commits to it, while it can still be changed: the problem is seeing where a decision could lead, and how it could go wrong, before it is made\. In RawThoughts' one system it asks the counterfactuals, what could follow if a direction were taken, and it is a local\-first simulation product\. This repository contains its reference prototype: a Flask backend, Vue cockpit, three decision lanes and model\-generated reports\. The rebuild's design has three callable layers, a swarm simulation, an intervention and counterfactual comparison, and the lanes that supply each domain's questions \([layers](/rawfish/rebuild-target/layers)\); this prototype is not layered that way\. It declares baseline, counterfactual and sensitivity variants and compares saved statistical settings; the comparison layer is not built and gets its own contract\. The product is planned for a fresh rebuild; this code provides examples and lessons rather than the rebuild's starting codebase\.
+RawFish is a local\-first product for rehearsing a decision before anyone commits to it\. In RawThoughts' system it asks what might follow if you took a particular direction\. This repository contains the reference prototype: a Flask backend, Vue cockpit, three decision lanes and model\-generated reports\. The prototype declares baseline, counterfactual and sensitivity variants and compares saved statistical settings\. A fresh rebuild would use three callable [layers](/rawfish/rebuild-target/layers): a swarm simulation, a comparison that varies one declared thing under its own contract, and the lanes that supply each domain's questions\. The prototype supplies examples and lessons for the rebuild\.
 
 <Info>
 
@@ -23,7 +24,7 @@ RawFish rehearses what could follow from a decision before anyone commits to it,
 
 The cockpit has six steps: Scenario, Build, Cohorts, Preflight, Simulate and Findings\. Creator, Internal policy and Public policy share the browser routes `/` and `/run/:runId?` and dispatch through `/api/sim/use-cases/<lane_id>/...`\. Findings contains Read, Ask and Analysis rather than separate report and chat pages\.
 
-Lane catalogs carry a required `lane_manifest`\. The workbench stores statistical settings, while the provider router supports local Ollama, other local OpenAI\-compatible servers and explicitly configured external providers\. Graphiti uses separate model and memory settings\. Reports carry five claim labels and pass a language check during generation; those checks cannot establish that a generated claim is true\.
+Lane catalogs carry a required `lane_manifest`\. The workbench stores statistical settings\. The provider router supports local Ollama, other local OpenAI\-compatible servers and explicitly configured external providers\. Graphiti uses separate model and memory settings\. Reports carry five claim labels and pass a language check during generation; those checks cannot establish that a generated claim is true\.
 
 [Architecture](/rawfish/architecture) explains the current implementation\. The [rebuild contract](/rawfish/rebuild-target) separates the intended replacement from the prototype's behavior\.
 

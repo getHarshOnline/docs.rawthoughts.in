@@ -1,5 +1,6 @@
 ---
 title: "Mintlify documentation target"
+description: "Turn a Markdown guide from your code repository into a Mintlify page."
 ---
 
 <a id="mintlify&#45;documentation&#45;target"></a>

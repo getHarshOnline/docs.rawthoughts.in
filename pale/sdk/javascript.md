@@ -1,5 +1,6 @@
 ---
 title: "PaleJS"
+description: "@rtepl/pale is the JavaScript/TypeScript SDK for Node.js."
 ---
 
 <a id="palejs"></a>

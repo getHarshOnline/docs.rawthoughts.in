@@ -1,5 +1,6 @@
 ---
 title: "Served-output observations"
+description: "Give Gazette the files you expected to deliver and the routes to check."
 ---
 
 <a id="served&#45;output&#45;observations"></a>

@@ -1,5 +1,6 @@
 ---
 title: "Render publications locally"
+description: "Render one or more sites from the same workspace and read the output inventory before you write anything."
 ---
 
 <a id="connected&#45;local&#45;site&#45;rendering"></a>

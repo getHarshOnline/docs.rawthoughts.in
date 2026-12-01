@@ -1,5 +1,6 @@
 ---
 title: "Pale language server"
+description: "Connect pale-lsp to an editor that needs diagnostics, completion, hover, navigation and configuration review for Pale Workspace files."
 ---
 
 <a id="pale&#45;language&#45;server"></a>

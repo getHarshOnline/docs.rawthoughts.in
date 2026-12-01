@@ -1,5 +1,6 @@
 ---
 title: "Pale for Visual Studio Code"
+description: "Use this extension to edit Pale Workspace configuration, inspect the resulting profile, and review a proposed change in Visual Studio Code."
 ---
 
 <a id="pale&#45;for&#45;visual&#45;studio&#45;code"></a>

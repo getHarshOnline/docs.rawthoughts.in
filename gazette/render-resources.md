@@ -1,5 +1,6 @@
 ---
 title: "Prepare templates and browser resources"
+description: "Choose the Theme templates, resources, capabilities and heading data that the renderer uses."
 ---
 
 <a id="prepare&#45;templates&#45;and&#45;browser&#45;resources"></a>

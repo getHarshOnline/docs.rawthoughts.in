@@ -1,5 +1,6 @@
 ---
 title: "Pale TypeScript contracts"
+description: "Use @rtepl/pale-contracts for TypeScript declarations, standalone validators, and builders for eligible authored inputs."
 ---
 
 <a id="pale&#45;typescript&#45;contracts"></a>

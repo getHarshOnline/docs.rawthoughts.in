@@ -1,5 +1,6 @@
 ---
 title: "The crates"
+description: "Weave is a Rust workspace of layers, with dependencies pointing toward the core (how a command runs through them)."
 ---
 
 <a id="the&#45;crates"></a>
@@ -11,7 +12,7 @@ Weave is a Rust workspace of layers, with dependencies pointing toward the core 
 | Crate | What it is for | Builds on |
 | --- | --- | --- |
 | `weave-core` | Shared meaning: records, relationships, definitions, operations and transitions; identity, capabilities, permission, time, source, revisions and where things came from; and the pure decision over an installed operation with its plain results \(the plan, `Refusal`, `Conflict`, the reconciliation handle\)\. Business families and infrastructure stay out\. | Nothing |
-| `weave-authoring` | The builders with which a domain defines its world as inert, digest\-bound data\. A domain built here reaches records, definitions and operations, never the ports or stores that run them\. | `weave-core` |
+| `weave-authoring` | The builders with which a domain defines its world as inert data, identified by a digest of its contents\. A domain built here reaches records, definitions and operations, never the ports or stores that run them\. | `weave-core` |
 | `weave-ports` | The narrow contracts between decisions and infrastructure: storage, object storage, cache, wake, queue, search, clock, identity, secrets, observability, effects and event publication\. Concrete providers stay outside\. | `weave-core` |
 | `weave-application` | The use\-case layer, where a command is checked, committed and read back\. It owns the four command outcomes and is the only place a `CommitReceipt` is created\. | `weave-core`, `weave-ports` |
 | `weave-postgres` | The canonical store of an instance on PostgreSQL, the store the first vertical proves\. Record changes, history, command results and the secret\-free outbox commit together\. The business application reaches it only through the port\. | `weave-core`, `weave-ports` |

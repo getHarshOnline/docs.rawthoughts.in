@@ -1,5 +1,6 @@
 ---
 title: "Demo smoke"
+description: "Choose the mock smoke to check generic lane dispatch without model services."
 ---
 
 <a id="demo&#45;smoke"></a>
@@ -40,7 +41,7 @@ make smoke-local-report-required
 
 Both forms remove external provider keys from their process and check the local endpoint and model before running\. The optional form exits successfully with `SKIP` if the endpoint or model is absent\. The required form sets `RAWFISH_REQUIRE_LOCAL_REPORT_SMOKE=true` and fails instead; `make ci` uses this form\.
 
-The script creates, prepares and starts Creator, generates a report with the local model, reads it back and asks it a question\. Creator's runner still supplies only a deterministic completion marker, and its report generator does not use the evidence catalog\. A pass checks this report path, not policy\-lane execution, round\-by\-round conversations or real\-world validity\.
+The script creates, prepares and starts Creator, generates a report with the local model, reads it back and asks it a question\. As the opening says, Creator runs no agent swarm: its runner supplies a deterministic completion marker, and its report generator does not use the evidence catalog\. A pass covers this report path; policy\-lane execution, round\-by\-round conversations and real\-world validity are outside it\.
 
 [Process checks](/rawfish/source/process/README-md) explains the full `make ci` run\.
 

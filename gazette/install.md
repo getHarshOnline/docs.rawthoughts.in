@@ -1,5 +1,6 @@
 ---
 title: "Install Gazette from source"
+description: "Build the gazette executable on Linux or macOS."
 ---
 
 <a id="install&#45;gazette&#45;from&#45;source"></a>

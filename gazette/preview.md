@@ -1,5 +1,6 @@
 ---
 title: "Local publication preview"
+description: "Embed a local publication server, supervise it as a process or serve files your application has already rendered."
 ---
 
 <a id="local&#45;publication&#45;preview"></a>

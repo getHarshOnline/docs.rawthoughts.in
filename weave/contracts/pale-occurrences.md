@@ -1,10 +1,11 @@
 ---
 title: "Committed occurrences and Pale"
+description: "This is Weave's design for publishing its own committed facts to Pale."
 ---
 
 <a id="committed&#45;occurrences&#45;and&#45;pale"></a>
 
-This is Weave's design for publishing its own committed facts to Pale\. The exact wire schema, signing profile and joint settlement format still require implementation and qualification by both owners\. Compiling the crates or reading this description does not establish a supported connector\.
+This is Weave's design for publishing its own committed facts to Pale\. Weave and Pale both still have to implement and qualify the exact wire schema, signing profile and joint settlement format before a supported connector exists\.
 
 ## One request through Pale and back {#one-request-through-pale-and-back}
 
@@ -22,7 +23,7 @@ An occurrence identifies the origin instance, incarnation or producer epoch, imm
 
 The Weave commit writes its secret\-free outbox entry atomically with history and result\. The publisher sends a bounded reference through Pale's event admission and keeps its own delivery and recovery state\. It selects no agent, model, tool or machine\. A notification, acknowledgement or delivered occurrence grants no permission and proves no consumer action\.
 
-Consumers verify source identity, incarnation, digest, ordering and gaps under their pinned contract, then read back the exact committed occurrence through an authorised route\. Missing native evidence leaves the outcome unresolved\. A later record revision cannot replace the original occurrence's result\.
+Consumers verify source identity, incarnation, digest, ordering and gaps under their pinned contract, then read back the exact committed occurrence through an authorised route\. If that committed occurrence cannot be read back, the outcome stays unresolved\. A later record revision cannot replace the original occurrence's result\.
 
 When a Pale\-originated command's reply is lost, a matching committed occurrence plus native read\-back can supply its result to the original Pale operation\. Exact replay must leave one command, transition and outbox occurrence, even after a later permitted edit\. A genuine result for another command or causal parent cannot settle the original operation\. A separately admitted Weave\-originated event needs no return mutation just to acknowledge it\.
 

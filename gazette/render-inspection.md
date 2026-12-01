@@ -1,5 +1,6 @@
 ---
 title: "Inspect a local build"
+description: "Read the output inventory from a local render, review the page model before templating or scan generated files for private values."
 ---
 
 <a id="inspect&#45;a&#45;local&#45;build"></a>

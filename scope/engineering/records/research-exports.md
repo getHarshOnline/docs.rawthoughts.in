@@ -1,5 +1,6 @@
 ---
 title: "Research exports"
+description: "The request an admitted research requester signs and the minimised export Scope signs in return."
 ---
 
 <a id="research&#45;exports"></a>

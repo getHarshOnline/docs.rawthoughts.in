@@ -1,5 +1,6 @@
 ---
 title: "Pale CLI"
+description: "Use the pale command to check workspace configuration, inspect generated plans, or run a selected built-in computation."
 ---
 
 <a id="pale&#45;cli"></a>

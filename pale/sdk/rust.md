@@ -1,5 +1,6 @@
 ---
 title: "Pale SDK for Rust"
+description: "Use pale-sdk to compile a workspace in your application, inspect the configuration it describes and compare a proposed change."
 ---
 
 <a id="pale&#45;sdk&#45;for&#45;rust"></a>

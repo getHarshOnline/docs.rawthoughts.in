@@ -1,10 +1,11 @@
 ---
 title: "Radar records"
+description: "Radar is the family of records through which an observation becomes a reviewed finding or a proposed direction, and through which the organisation keeps what followed."
 ---
 
 <a id="radar&#45;records"></a>
 
-Radar is the family of records through which an observation becomes a reviewed finding or a proposed direction, and through which the organisation keeps what followed\. A Radar run starts by command, by a schedule coming due or by a declared reaction to a committed occurrence, the same three ways as any transition\. A Radar run proposes a direction or a finding; the record connects that proposal with its observation, evidence, candidate interpretation, review, disposition, follow\-up and outcome\. These are revisioned domain records with their own sources and relationships\. A Radar record is neither a task nor a sales opportunity\. The family uses fresh native data; it selects no historical import, research schedule or successor writer\. The family hard\-codes no research area, department or review topology; an organisation's areas of interest, owners and thresholds are its own configuration\.
+Radar is the family of records through which an observation becomes a reviewed finding or a proposed direction, and through which the organisation keeps what followed\. A Radar run starts by command, by a schedule coming due or by a declared reaction to a committed occurrence, the same three ways as any transition\. A Radar run proposes a direction or a finding; the record connects that proposal with its observation, evidence, candidate interpretation, review, disposition, follow\-up and outcome\. These are revisioned domain records with their own sources and relationships\. A Radar record is neither a task nor a sales opportunity\. The family starts from fresh native data, with no historical import, research schedule or successor writer chosen\. An organisation configures its own areas of interest, owners and thresholds; the family hard\-codes no research area, department or review structure\.
 
 ## A finding cannot accept itself {#a-finding-cannot-accept-itself}
 

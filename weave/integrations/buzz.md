@@ -1,5 +1,6 @@
 ---
 title: "Buzz integration"
+description: "This planned integration lets Buzz conversation carry explicit Weave commands and display permitted views of work."
 ---
 
 <a id="buzz&#45;integration"></a>
@@ -10,7 +11,7 @@ Use stock Buzz through its published contracts\. Weave never writes into Buzz's 
 
 ## Bind the speaker before accepting a command {#bind-the-speaker-before-accepting-a-command}
 
-A Buzz actor is its canonical 32\-byte Nostr public key; `npub` displays the same bytes\. Display names and NIP\-05 handles are mutable metadata and cannot join identities\. The key is not a community, room, relay, device, deployment, session or membership\.
+A Buzz actor is its canonical 32\-byte Nostr public key; `npub` displays the same bytes\. Display names and NIP\-05 handles are mutable metadata and cannot join identities\. The key names the actor alone; communities, rooms, relays, devices, deployments, sessions and memberships are separate things\.
 
 An accepted, revocable and revisioned binding connects that key to one Weave record with acting capability and an explicit permission scope\. It records the issuer, evidence, validity and revocation\. Equal keys across independently admitted graphs establish the same Buzz actor only; they import no roles, membership, history, messages or permission\. The binding can follow already permitted local relations but cannot create a missing edge\. No Buzz\-specific rule belongs in the core\. A substitute provider can use its own stable handle and signature verifier under this contract\.
 
@@ -57,9 +58,9 @@ An attachment upload is itself disclosure\. Verify the room, exact reply anchor 
 | Response | A reply or reaction referencing the event | Work, an effect or acceptance |
 | Communication settlement | The declared communication obligations reached their own typed end | Any consequence elsewhere, or acceptance |
 
-No milestone proves work, outside effects or acceptance\. A destination's consequence and the initiating owner's acceptance each have their own record\. A milestone that Buzz cannot observe stays recorded as unsupported or unknown; it is never inferred from a later one\. An observation record proves only that a consumer durably admitted a bounded Buzz reference under its provider, schema, generation and source position\. A publication result needs both relay disposition and exact\-event read\-back, and the read\-back is judged under the visibility policy that applies to that reader\. A consequence result comes from the owner that performed the requested action\. Unsupported or unobserved milestones stay unsupported or unknown\.
+No milestone proves work, outside effects or acceptance\. A destination's consequence and the initiating owner's acceptance each have their own record\. A milestone that Buzz cannot observe stays recorded as unsupported or unknown; it is never inferred from a later one\. An observation record proves only that a consumer durably admitted a bounded Buzz reference under its provider, schema, generation and source position\. A publication result needs both relay disposition and exact\-event read\-back, and the read\-back is judged under the visibility policy that applies to that reader\. A consequence result comes from the owner that performed the requested action\.
 
-When the reply is lost, retain `publication_pending_reconciliation`\. Read back the original signed event without signing a fresh one\. An affirmative duplicate response can describe an exact prior event or a losing replacement that was not stored\. Read visibility and relay disposition therefore remain separate\. Distinguish a different current event from an unknown result for the original\. Record a permitted read\-back of the exact event even while the relay's disposition is still unknown\. When visibility or retention limits what can be reconciled, keep each missing milestone explicit\. A historical read\-back does not prove current visibility after replacement, deletion or revocation, delivery or anyone's reading\. A function return, queue acknowledgement, WebSocket frame, reconnect or phone notification proves none of those later steps\.
+When the reply is lost, retain `publication_pending_reconciliation`\. Read back the original signed event without signing a fresh one\. An affirmative duplicate response can describe an exact prior event or a losing replacement that was not stored\. Read visibility and relay disposition therefore remain separate\. Distinguish a different current event from an unknown result for the original\. Record a permitted read\-back of the exact event even while the relay's disposition is still unknown\. When visibility or retention limits what can be reconciled, keep each missing milestone explicit\. As the table shows, a historical read\-back establishes only what was visible to that reader at that recorded point, not delivery or anyone's reading\. A function return, queue acknowledgement, WebSocket frame, reconnect or phone notification proves none of those later steps\.
 
 ## Repair gaps without claiming completeness {#repair-gaps-without-claiming-completeness}
 
@@ -69,7 +70,7 @@ What a reader sees combines their current permission to the room with the proved
 
 ## Interrupt only where the duty calls for it {#interrupt-only-where-the-duty-calls-for-it}
 
-A critical failure follows an explicitly declared escalation relation to its named room under the current generation and publication permission\. Ordinary delay queues quietly\. The alert uses a protected link; it neither moves the work nor changes membership\. Buzz owns publication evidence, while Weave records dereference, acknowledgement, expiry and resolution\.
+A critical failure follows an explicitly declared escalation relation to its named room under the current generation and publication permission\. Ordinary delay queues quietly\. The alert uses a protected link; it neither moves the work nor changes membership\. Buzz owns publication evidence, and Weave records when the protected link is followed and when the alert is acknowledged, expires and is resolved\.
 
 Meaningful progress can appear as natural updates when the group's contract says someone needs it\. Raw logs and routine telemetry stay with their owners\. Rich mail, call, meeting and research history stays in Weave; a room is raised at a named coordination or decision point\. Mail and calendar delivery remains with those providers\.
 

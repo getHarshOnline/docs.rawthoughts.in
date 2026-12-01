@@ -180,6 +180,9 @@
                   "gazette/javascript/analytics/interfaces/AnalyticsCoordinates",
                   "gazette/javascript/analytics/interfaces/AnalyticsStatus",
                   "gazette/javascript/analytics/type-aliases/AnalyticsEvent",
+                  "gazette/javascript/analytics/type-aliases/PageEvent",
+                  "gazette/javascript/analytics/type-aliases/AnalyticsEventArguments",
+                  "gazette/javascript/analytics/type-aliases/VideoMilestone",
                   "gazette/javascript/analytics/type-aliases/AnalyticsSubmission",
                   "gazette/javascript/analytics/variables/events"
                 ]

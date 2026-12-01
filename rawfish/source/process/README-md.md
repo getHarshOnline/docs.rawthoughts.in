@@ -43,7 +43,7 @@ make ci              # the gates, all test suites, the build, the smokes and the
 The Python gates:
 
 - `check_rawfish_contract.py` fails when the tree drifts from the proof of concept's expected shape: extra browser routes, stale product strings or lane contracts, a missing lane or statistical manifest, a direct or default cloud provider, an unguarded report step, a provider path that fails open, or workbench settings that stop reaching the run's artifacts.
-- `check_no_planning_terminology.py` scans the declared backend application, tests, scripts and manifests plus `frontend/src/` for direct citations of the retiring planning path and narrow orchestration markers in content or filenames. Filename matching is case-insensitive and its built-in fixtures cover the documented `W2_runner.py` and `test_annex11_pinning.py` shapes. Ordinary domain and code vocabulary such as `plan`, `planning`, `planner`, `plan_id` and an unnumbered state-machine `phase` is deliberately allowed.
+- `check_no_planning_terminology.py` scans the declared backend application, tests, scripts and manifests plus `frontend/src/` for direct citations of the retiring planning path and for orchestration markers such as numbered workstreams, gate IDs and annex citations, in content or filenames. Filename matching is case-insensitive and its built-in fixtures cover the documented `W2_runner.py` and `test_annex11_pinning.py` shapes. Ordinary domain and code vocabulary such as `plan`, `planning`, `planner`, `plan_id` and an unnumbered state-machine `phase` is deliberately allowed.
 - `check_no_predictor_language.py` fails when forecasting language appears in user-facing text: the README files, `package.json`, frontend source, `index.html`, locales, backend prompts, errors and persona vocabulary, and `docs/`. It matches word forms, not just exact words, and a few files that must quote the banned words to define them are allowlisted.
 - `check_design_system_css.py` fails when product CSS bypasses the shared primitives: raw hex colours, shadows, negative letter-spacing, viewport-sized or raw pixel type.
 
@@ -87,7 +87,7 @@ Each gate exits 0 on a pass, 1 on a violation and 2 when a tool it needs is miss
 ## Follow the smoke scripts
 
 - `demo_smoke.py` is the mock smoke behind `make smoke`; it is described in [the demo smoke page](../docs/DEMO_SMOKE.md).
-- `local_report_smoke.py` drives a creator run through create, prepare and its deterministic completion marker, then generates and reads back a report and asks it a question using a local model, behind `make smoke-local-report` and its required form. It does not establish creator agent execution or a policy-lane report.
+- `local_report_smoke.py` drives a creator run through create, prepare and its deterministic completion marker, then generates and reads back a report and asks it a question using a local model, behind `make smoke-local-report` and its required form. It runs no creator agents and produces no policy-lane report.
 - `probe_llm_json_mode.py` makes a real JSON-mode round trip in the same pattern the report generator uses, behind `make probe-llm`.
 - `boot_smoke.sh` starts the backend and frontend, checks that the main routes answer, and shuts both down.
 - `local_stack.sh` runs the full local stack (Ollama on the host, Neo4j and RawFish in Docker) behind `make up` and `make down`.

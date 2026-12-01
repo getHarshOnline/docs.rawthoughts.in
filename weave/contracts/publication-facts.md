@@ -1,10 +1,11 @@
 ---
 title: "Publication facts"
+description: "This design describes Weave's half of a publisher reading selected facts."
 ---
 
 <a id="publication&#45;facts"></a>
 
-This design describes Weave's half of a publisher reading selected facts\. It is not a released wire format or an implemented Weave provider\. The types Gazette already has for acquiring facts do not by themselves establish this provider or allow external facts into deterministic compilation\.
+This design describes Weave's half of a publisher reading selected facts\. The wire format is not released and the Weave provider is not built yet\. Gazette already has the types for acquiring facts, and those types do not by themselves establish this provider or admit outside facts into deterministic compilation\.
 
 ## Read an exact permitted field {#read-an-exact-permitted-field}
 
@@ -33,4 +34,4 @@ Gazette currently projects an existing principal's display name and preserves op
 
 Weave supplies facts, not permission to publish them\. Gazette owns input capture, compilation and release; its workspace owns source selections, composition, placement, domains, routes, theme and overrides\. Its registry and release journal are not a second editable Weave record store\.
 
-A person or Pale can run Gazette over local or Weave input\. Gazette owns that four\-case caller/input matrix and its conformance tests\. An optional [Radar](/weave/signals) workflow may lead to investigation, drafting and review before ordinary Gazette build and release steps; the approved draft, orchestration operation and publication release remain distinct records\. Direct publication input does not require that workflow or a running Pale\.
+A person or Pale can run Gazette over local or Weave input\. Gazette owns those four combinations and their conformance tests\. An optional [Radar](/weave/signals) workflow may lead to investigation, drafting and review before ordinary Gazette build and release steps; the approved draft, orchestration operation and publication release remain distinct records\. Direct publication input does not require that workflow or a running Pale\.

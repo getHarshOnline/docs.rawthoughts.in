@@ -1,5 +1,6 @@
 ---
 title: "Connect a Gazette MCP client"
+description: "Start Gazette locally and send a configuration check from your own MCP client."
 ---
 
 <a id="connect&#45;a&#45;gazette&#45;mcp&#45;client"></a>

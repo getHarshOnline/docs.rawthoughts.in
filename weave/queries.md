@@ -1,5 +1,6 @@
 ---
 title: "Graphs, queries and search"
+description: "Weave's records and relations form a typed, directed, temporal graph."
 ---
 
 <a id="graphs&#45;queries&#45;and&#45;search"></a>
@@ -42,4 +43,4 @@ Exploration, dependencies, notifications, reporting, context hydration for Pale 
 
 Discovery uses exact identity and revision lookup, typed filters, bounded permitted traversal and lexical full\-text search over fields declared searchable\. Results have stable pagination and revision evidence\. Each definition declares searchability, indexes and ranking inputs\. A combined search vector must not cross fields with different use permissions\.
 
-Contextual or vector retrieval belongs to a separately selected Scope integration through Pale\. Scope reads Weave through Weave's read port, still to be proposed by Scope's and Weave's builders, with Pale or without it, and without Pale it is how an agent reads Weave; Weave itself never calls Scope\. Scope owns eligibility, freshness, exact, lexical and graph retrieval, permitted embeddings, fusion and use evidence for its own accepted projections\. It is not a Weave search adapter\. Weave owns no first\-version embedding index\. A future external search engine could only accelerate a rebuildable view and must recheck permission and read Weave back before consequential use\.
+Contextual or vector retrieval belongs to a separately selected Scope integration through Pale\. Scope reads Weave through Weave's read port, with Pale or without it, and Weave itself never calls Scope; the [developer guide](/weave/overview#integrations-keep-their-owners) sets out both directions and the port Scope's and Weave's builders have still to propose\. Scope owns eligibility, freshness, exact, lexical and graph retrieval, permitted embeddings, fusion and use evidence for its own accepted projections\. It is not a Weave search adapter\. Weave owns no first\-version embedding index\. A future external search engine could only accelerate a rebuildable view and must recheck permission and read Weave back before consequential use\.

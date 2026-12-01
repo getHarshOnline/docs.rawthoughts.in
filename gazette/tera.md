@@ -1,5 +1,6 @@
 ---
 title: "Write Theme templates with Tera"
+description: "Write the HTML templates for a Theme package."
 ---
 
 <a id="captured&#45;template&#45;rendering"></a>

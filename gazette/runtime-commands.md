@@ -1,5 +1,6 @@
 ---
 title: "Bind machine-bound programs to the machine you build on"
+description: "A Gazette build can run native programs bound to one machine: math typesetting and policy checks select their command in the workspace."
 ---
 
 <a id="bind&#45;machine&#45;bound&#45;programs&#45;to&#45;the&#45;machine&#45;you&#45;build&#45;on"></a>

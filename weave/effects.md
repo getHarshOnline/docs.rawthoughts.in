@@ -1,5 +1,6 @@
 ---
 title: "Effects, schedules and artifacts"
+description: "A Weave transaction records an intent to change something outside the database."
 ---
 
 <a id="effects&#45;schedules&#45;and&#45;artifacts"></a>
@@ -16,7 +17,7 @@ Concrete providers live in separately deployable integration packages using the 
 
 A commit, an effect intent and a delivery attempt have independent states\. Lost or duplicated jobs and provider outages cannot lose the original comment or create duplicate work\. Fan\-out, causal chains and recovery loops have explicit limits\.
 
-The first provider is a separately deployed deterministic local test provider with an inspectable sink\. It must inject rejection, duplication, lost delivery, unknown outcomes and read\-back cases\. It demonstrates the contract without pretending to send real mail or requiring live vendor accounts\. Live mail and calendars are not first\-version prerequisites\.
+The first provider is a separately deployed deterministic local test provider with an inspectable sink\. It must inject rejection, duplication, lost delivery, unknown outcomes and read\-back cases\. It demonstrates the contract without pretending to send real mail, and the first version needs no live mail, calendar or vendor account\.
 
 ## A recurrence creates a separate work item {#a-recurrence-creates-a-separate-work-item}
 
@@ -35,7 +36,7 @@ Each schedule declares a recovery window, backlog limit and missed\-run policy:
 | `skip` | Record which occurrences were skipped |
 | `pause_for_review` | Hold the schedule for a decision |
 
-Due\-time and cancellation races must use captured clock inputs, command identity, expected revisions and native read\-back\. Admitting an occurrence is a command whose key comes from the schedule, its revision and the occurrence's nominal time, so a second wake replays the first answer\. A wake from another instance uses that instance's occurrence identity in the same way\. If Weave faults before the occurrence is saved, the key stays unused, and a later wake within the recovery window can admit the occurrence under the same key\. A refused occurrence is recorded with its disposition; trying it again takes a new attempt number in the key and references the refusal\. Work due more than a year away, such as a booking made far ahead, starts its eligibility later; it is not a service level falsely marked paused\.
+Due\-time and cancellation races must use captured clock inputs, command identity, expected revisions and native read\-back\. Admitting an occurrence is a command whose key comes from the schedule, its revision and the occurrence's nominal time, so a second wake replays the first answer\. A wake from another instance uses that instance's occurrence identity in the same way\. If Weave faults before the occurrence is saved, the key stays unused, and a later wake within the recovery window can admit the occurrence under the same key\. A refused occurrence is recorded with its disposition; trying it again takes a new attempt number in the key and references the refusal\. Work due more than a year away, such as a booking made far ahead, becomes eligible later, rather than being a service level falsely marked paused\.
 
 ## Watch deadlines without blocking work {#watch-deadlines-without-blocking-work}
 

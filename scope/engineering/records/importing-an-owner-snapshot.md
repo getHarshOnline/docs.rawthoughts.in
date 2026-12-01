@@ -1,5 +1,6 @@
 ---
 title: "Importing an owner snapshot"
+description: "The owner's delegation, the import admission, the deployment's import profile, the adapter's staging manifest, the import body, Scope's import receipt and the audit-anchor receipt, followed by the two shapes a staged chunk may contain."
 ---
 
 <a id="importing&#45;an&#45;owner&#45;snapshot"></a>

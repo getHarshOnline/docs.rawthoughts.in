@@ -1,12 +1,13 @@
 ---
 title: "Commercial work"
+description: "This first-party domain is the planned example of Weave's public extension model: relationships and commercial commitments alongside accountable work for people and agents."
 ---
 
 <a id="commercial&#45;work"></a>
 
 This first\-party domain is the planned example of Weave's public extension model: relationships and commercial commitments alongside accountable work for people and agents\. It must use only the public SDK, install into a clean instance and be removable without rebuilding the engine\. The engine must also build and pass its own tests with no domain installed\. These are design requirements; this package has no implemented business behaviour yet\.
 
-The initial definitions are Account, Person, RelationshipContext, Evidence, Radar, Goal, WorkItem, Comment, ArtifactRef and Schedule\. They are ordinary installed definitions, not root engine classes or any adopter's private ontology\. A second unrelated domain must exercise the same SDK before the product claims to serve a clean adopter\. Neither domain gets private imports, SQL migrations, GraphQL resolvers or a client\-name branch\.
+The initial definitions are Account, Person, RelationshipContext, Evidence, Radar, Goal, WorkItem, Comment, ArtifactRef and Schedule\. They are ordinary installed definitions, not root engine classes or any adopter's private record model\. A second unrelated domain must exercise the same SDK before the product claims to serve a clean adopter\. Neither domain gets private imports, SQL migrations, GraphQL resolvers or a client\-name branch\.
 
 The [first vertical](/weave/overview#the-first-complete-service) uses only the part of this model it needs, and the [standalone journey](/weave/source/tests/standalone/README-md) specifies it\.
 
@@ -47,7 +48,7 @@ Optional organisational structures include verticals, groups, discipline trees, 
 
 Account and opportunity assessments retain qualification checks and their results, disqualifiers, counterevidence, triggers, working hypotheses, confidence, freshness, policy version, assessor and reviewer's decision\. Eligibility comes before scoring: a disqualified record is not scored\. Later assessments supersede earlier ones while retaining why the judgment changed\.
 
-Weekly review and calibration exports are read\-only views\. They preserve the unit of analysis, coverage, stale or unknown evidence, queue movement, outcomes and governing policy versions\. They are not a second editable store\. Fit criteria, weights, source hierarchies and outreach/review policies are independently versioned normative material; assessments name the version they used\. Reusable reconciliation and export procedures have their own homes too\.
+Weekly review and calibration exports are read\-only views\. They preserve the unit of analysis, coverage, stale or unknown evidence, queue movement, outcomes and governing policy versions\. They are not a second editable store\. Fit criteria, weights, source hierarchies and outreach/review policies are rules versioned on their own; each assessment names the version it used\. Reusable reconciliation and export procedures have their own homes too\.
 
 Email, call, meeting and research content can be kept with its source, freshness and permitted surrounding relationships\. Sending mail and other outside effects stay with their providers\. A proposed next action remains commercial context until an explicit command creates work\. Raise a chat conversation at a named point where people need to coordinate or decide, not for every event\.
 
@@ -61,6 +62,6 @@ Unstarted work can move to a verified successor or be revised\. Active work must
 
 Each recurring occurrence is a separate item linked to its Schedule, with its own assignee, outcome and history\. Cross\-team work stays scoped to its topic and creates no overall parent, council or transferred permission\. Each party accepts its own responsibility independently\.
 
-Goals trace to a named person's decision and conditions agreed before work begins\. Agents can propose and act within that authority, while the record preserves both the deciding person and acting agent\. Goal satisfaction requires independent verification of those conditions; finishing its tasks is insufficient\. Adding an agent to an organisation is a separate constitutional act, not a side effect of creating work or a contact\.
+Goals trace to a named person's decision and conditions agreed before work begins\. Agents can propose and act within that authority, while the record preserves both the deciding person and acting agent\. Goal satisfaction requires independent verification of those conditions; finishing its tasks is insufficient\. Adding an agent to an organisation is a separate change to the organisation's managed constitution, never a side effect of creating work or a contact\.
 
 See [domain extension](/weave/extending), [effects and scheduling](/weave/effects), [Radar](/weave/signals) and the planned [human\-only journey](/weave/acceptance#human-only-commercial-work)\. Tests must exercise the domain through the public SDK and interfaces\.

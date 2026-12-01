@@ -1,5 +1,6 @@
 ---
 title: "Interfaces, sign-in and access"
+description: "Weave is designed as a headless backend."
 ---
 
 <a id="interfaces&#45;sign&#45;in&#45;and&#45;access"></a>
@@ -18,7 +19,7 @@ Weave is designed as a headless backend\. People and software use the same comma
 | Signed webhooks | References that wake a consumer to read the committed occurrence |
 | MCP, ACP and A2A | The subset each protocol can represent faithfully, enabled by the deployment profile |
 
-Remote SDKs never open the database or embed another runtime\. The lifecycle manager, `weave-host`, has its own REST and SDK surface, separate from the instance service\. A later browser, mobile or chat client uses these public contracts with no private write path and no ontology of its own\.
+Remote SDKs never open the database or embed another runtime\. The lifecycle manager, `weave-host`, has its own REST and SDK surface, separate from the instance service\. A later browser, mobile or chat client uses these public contracts with no private write path and no record model of its own\.
 
 REST, GraphQL and the official SDKs together cover the instance service\. An authorised agent using REST can use its full surface, because an agent is an acting record like any other and not a lesser actor\. Each route preserves actor identity, typed input, purpose, expected revisions, causal parents, all four command outcomes, uncertainty and recovery\. Routes exposing the same operation produce the same canonical command and native outcome\.
 
@@ -30,7 +31,7 @@ A component is a unit of interface that Weave serves and a host surface renders:
 
 Each component is a window onto a record, never a copy of it\. Opening it reads the current state with the reader's permitted credentials\. A view distinguishes fresh, stale, denied and unknown state, keeps required relations visible, and applies the same checks to nested and reverse reads, counts, search and artifacts as any other query\. A stale component says so and cannot authorise a change\.
 
-The same records and checks apply on every surface\. A component in a chat room and the same component in a terminal show the same record under the same access rules, and a command sent from either produces the same canonical command and the same four outcomes\. A panel can show several exact related records without inventing a primary account for convenience\. Cards and layouts are views, not new record types or editable copies of truth\. A renderer can attest that an authenticated actor submitted an intent; the application decides whether it commits\. [Buzz integration](/weave/integrations/buzz) applies this contract to chat cards\.
+The same records and checks apply on every surface\. A component in a chat room and the same component in a terminal show the same record under the same access rules, and a command sent from either produces the same canonical command and the same four outcomes\. A panel can show several exact related records without inventing a primary account for convenience\. Cards and layouts are views of those records, never new record types or editable copies\. A renderer can attest that an authenticated actor submitted an intent; the application decides whether it commits\. [Buzz integration](/weave/integrations/buzz) applies this contract to chat cards\.
 
 ## Four sign\-in profiles feed one actor model {#four-sign-in-profiles-feed-one-actor-model}
 

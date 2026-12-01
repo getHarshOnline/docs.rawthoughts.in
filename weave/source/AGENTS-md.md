@@ -6,7 +6,7 @@ noindex: true
 ```md
 # Working on Weave
 
-Weave's design is where an organisation of people and agents keeps its relationships and work: who owes what, what happened and who accepted the result. The repository holds six layered Rust crates (core, authoring, ports, application, the PostgreSQL adapter and the repository-quality checks) with their dependency checks and no behaviour yet; the first vertical, a service with record operations and the store that saves a change and recovers it, is the problem in front. Add a crate only with its first real operation and test. The standalone Rust/PostgreSQL engine described here is the engine. If Twenty is used, it is a client of that engine, never Weave's runtime or store; whether it hosts any part of Weave is still being compared.
+Weave is designed to keep the relationships and work of an organisation of people and agents: who owes what, what happened and who accepted the result. The repository holds six Rust crates and their dependency checks: core, authoring, ports, application, the PostgreSQL adapter and the repository-quality checks. The dependency checks run today. The first working service needs record operations and a store that can save and recover a change. Add a crate with its first real operation and test. The design keeps Weave’s Rust engine and PostgreSQL store independent. If selected, Twenty connects as a client. Its role as a host or client is still being compared.
 
 Start with [README.md](README.md) for the proposed layout and [the manual](docs/index.md) for the model. Read [Concepts](docs/concepts.md) before changing records or commands, [Extending Weave](docs/extending.md) for domain rules and licensing, and [Instances](docs/instances.md) for hosting, identity and exchange.
 

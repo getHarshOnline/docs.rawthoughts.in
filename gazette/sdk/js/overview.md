@@ -1,5 +1,6 @@
 ---
 title: "Gazette JavaScript and TypeScript SDK"
+description: "Call Gazette directly from a Node application."
 ---
 
 <a id="gazette&#45;javascript&#45;and&#45;typescript&#45;sdk"></a>

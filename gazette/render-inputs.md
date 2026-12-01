@@ -1,5 +1,6 @@
 ---
 title: "Prepare inputs for the renderer"
+description: "Bind authored content, Markdown and static files so the renderer reads the files you intend it to use."
 ---
 
 <a id="prepare&#45;inputs&#45;for&#45;the&#45;renderer"></a>

@@ -1,5 +1,6 @@
 ---
 title: "Contributing to Pale"
+description: "Contributors will propose changes to this repository after accepting the contributor agreement below, and each change is held to the engineering standard that follows."
 ---
 
 <a id="contributing&#45;to&#45;pale"></a>

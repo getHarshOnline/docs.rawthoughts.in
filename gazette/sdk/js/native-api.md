@@ -1,5 +1,6 @@
 ---
 title: "Gazette Node API reference"
+description: "Use this reference when embedding Gazette in a Node application."
 ---
 
 <a id="gazette&#45;node&#45;api&#45;reference"></a>

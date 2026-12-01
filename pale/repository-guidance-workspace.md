@@ -1,5 +1,6 @@
 ---
 title: "Repository-guidance workspace"
+description: "Use this complete example to inspect or integrate Pale's source-guidance route."
 ---
 
 <a id="repository&#45;guidance&#45;workspace"></a>

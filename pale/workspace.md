@@ -1,5 +1,6 @@
 ---
 title: "Working with a workspace"
+description: "To compile a Pale workspace, give the SDK the root pale-workspace.toml and the documents it names."
 ---
 
 <a id="working&#45;with&#45;a&#45;workspace"></a>

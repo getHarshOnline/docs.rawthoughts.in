@@ -1,5 +1,6 @@
 ---
 title: "Publications designed for Gazette"
+description: "These six publications are built with Gazette."
 ---
 
 <a id="publications&#45;designed&#45;for&#45;gazette"></a>
