@@ -182,6 +182,7 @@
                   "gazette/javascript/analytics/type-aliases/AnalyticsEvent",
                   "gazette/javascript/analytics/type-aliases/PageEvent",
                   "gazette/javascript/analytics/type-aliases/AnalyticsEventArguments",
+                  "gazette/javascript/analytics/type-aliases/IntakeOrigin",
                   "gazette/javascript/analytics/type-aliases/VideoMilestone",
                   "gazette/javascript/analytics/type-aliases/AnalyticsSubmission",
                   "gazette/javascript/analytics/variables/events"

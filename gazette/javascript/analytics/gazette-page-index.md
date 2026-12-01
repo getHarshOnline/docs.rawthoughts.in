@@ -20,6 +20,7 @@ title: "analytics"
 - [AnalyticsEvent](/gazette/javascript/analytics/type-aliases/AnalyticsEvent)
 - [AnalyticsEventArguments](/gazette/javascript/analytics/type-aliases/AnalyticsEventArguments)
 - [AnalyticsSubmission](/gazette/javascript/analytics/type-aliases/AnalyticsSubmission)
+- [IntakeOrigin](/gazette/javascript/analytics/type-aliases/IntakeOrigin)
 - [PageEvent](/gazette/javascript/analytics/type-aliases/PageEvent)
 - [VideoMilestone](/gazette/javascript/analytics/type-aliases/VideoMilestone)
 

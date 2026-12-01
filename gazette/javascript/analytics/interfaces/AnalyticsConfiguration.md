@@ -30,6 +30,14 @@ Fixed public campaign labels selected from the publication's declared links\.
 
 -----
 
+### contentGroup? {#contentgroup}
+
+> `optional` **contentGroup?**: `string`
+
+The content kind or family selected by the page's public model\.
+
+-----
+
 ### loadTimeoutMs? {#loadtimeoutms}
 
 > `optional` **loadTimeoutMs?**: `number`
@@ -59,3 +67,19 @@ Exact explicit GA4 G\- ID, at most 64 ASCII characters; not account/property cer
 > **publicPageUrl**: `string`
 
 Exact resolved canonical public HTTP\(S\) URL, without credentials/query/fragment\.
+
+-----
+
+### referrerDomain? {#referrerdomain}
+
+> `optional` **referrerDomain?**: `string`
+
+External public domain selected by the publication's policy\. The transport constructs a path\-free referrer origin\.
+
+-----
+
+### release? {#release}
+
+> `optional` **release?**: `string`
+
+The public release label bound by the build\.

@@ -14,15 +14,21 @@ Already\-public coordinates; bounded transport validation does not resolve ident
 
 -----
 
-### content {#gazette-anchor-content}
+### content\_id {#content-id}
 
-> **content**: `string`
+> **content\_id**: `string`
 
 -----
 
 ### journey? {#journey}
 
 > `optional` **journey?**: `string`
+
+-----
+
+### placement? {#placement}
+
+> `optional` **placement?**: `string`
 
 -----
 
