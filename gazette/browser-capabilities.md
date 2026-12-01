@@ -115,6 +115,6 @@ The test requires a Chrome build with the experimental WebMCP API\. It enables t
 
 ## Subscriptions are not implemented by these clients {#subscriptions-are-not-implemented-by-these-clients}
 
-Enabled subscription processing remains explicitly unsupported\. Neither module creates a signup form, calls Apps Script, selects a Sheet or infers double opt\-in and unsubscribe behavior\. Contact links remain ordinary configured email links\.
+Enabling subscription processing is explicitly unsupported\. Neither module creates a signup form, calls Apps Script, selects a Sheet or infers double opt\-in and unsubscribe behavior\. Contact links remain ordinary configured email links\.
 
 See [workspace configuration](/gazette/workspace) and [the Theme contract](/gazette/theme-reference) for the surrounding composition boundaries\.

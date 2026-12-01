@@ -11,7 +11,7 @@ The [browser entrypoints](/gazette/sdk/js/browser) provide search, analytics and
 
 ## Build and load the local addon {#build-and-load-the-local-addon}
 
-The package is currently private source, not a published npm package with a prebuilt binary\. You need Node 22 or later and the [Gazette source\-build prerequisites](/gazette/install#what-a-build-needs)\.
+The package is currently private source: you build it from this checkout, and it has no npm release or prebuilt binary\. You need Node 22 or later and the [Gazette source\-build prerequisites](/gazette/install#what-a-build-needs)\.
 
 <Steps>
 
@@ -43,7 +43,7 @@ node sdk/js/tools/package-addon.mjs /absolute/build/libgazette_node.so /absolute
 
 Use the absolute paths to your build and a new destination file\.
 
-The helper copies without rewriting the library and checks the input/output SHA\-256\. It refuses an existing destination\. If it fails after creating a file, inspect that file before choosing another destination; it never removes your files automatically\. The SDK does not install an addon or select a Node runtime\.
+The helper copies without rewriting the library and checks the input/output SHA\-256\. It refuses an existing destination\. If it fails after creating a file, inspect that file before choosing another destination; it never removes your files automatically\. You choose where the addon lives and which Node runtime loads it\.
 
 </Step>
 
@@ -108,7 +108,7 @@ Invalid publisher: workspace_invalid
 
 The example parses the small origin/failure records, whose offsets fit safely within its supplied input\. Native responses can contain integers beyond JavaScript precision\. Preserve the original JSON and use a lossless reader where those values matter\. Configuration diagnostics can contain your supplied identifiers; keep private inputs and their diagnostics out of public logs\.
 
-If loading fails, check that the argument is an absolute `.node` path, that the library was built for your operating system and architecture, and that the loader and addon come from the same checkout\. An older addon can lack an operation required by the current loader\. Invalid TOML reports `toml_invalid`; an unresolved publisher reports `workspace_invalid`\. Correct the input and call the pure checker again\. For effectful rendering/preparation calls, follow their own failure and recovery contracts rather than applying that retry pattern\.
+If loading fails, check that the argument is an absolute `.node` path, that the library was built for your operating system and architecture, and that the loader and addon come from the same checkout\. An older addon can lack an operation required by the current loader\. Invalid TOML reports `toml_invalid`; an unresolved publisher reports `workspace_invalid`\. Correct the input and call the pure checker again\. Rendering and preparation calls have effects beyond checking text, so follow their own failure and recovery contracts instead of this correct\-and\-retry pattern\.
 
 ## Continue with the operation you need {#continue-with-the-operation-you-need}
 
@@ -125,7 +125,7 @@ The [TypeScript declarations](/gazette/source/sdk/js/index-d-ts) describe the ES
 
 ## Run the SDK tests {#run-the-sdk-tests}
 
-The native\-addon tests compare what the addon returns with an independent Rust SDK read of the same input, so a passing run describes the addon and Rust bytes it was built from; rebuild before running them after any change\. The addon crate denies handwritten unsafe code; napi\-rs's generated registration can emit its own local allowance, and the rest of the workspace keeps its unsafe\-code prohibition\.
+The native\-addon tests compare what the addon returns with an independent Rust SDK read of the same input, so a passing run speaks only for the build it ran against; rebuild the addon and the Rust examples after any change before running them\. The addon crate denies handwritten unsafe code; napi\-rs's generated registration can emit its own local allowance, and the rest of the workspace keeps its unsafe\-code prohibition\.
 
 Build the addon and the Rust reference examples, then package the addon as described above:
 

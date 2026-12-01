@@ -78,4 +78,6 @@ To reach product help, use its public URL\. A [preview link map](/gazette/mintli
 
 A crossing does not copy the target page, add its site to the build or verify that its content is current, approved or reachable\. Give it the same target size, focus, keyboard behavior and timing as other links\. Use [routing](/gazette/routing) for redirects and aliases, including mirrors served on another site\.
 
+## Citation downloads {#citation-downloads}
+
 A citation download uses the same asset path and serving URL rules as a body link\. The site build must include an asset referenced only in `content.citation` too\. Gazette serves a `.bib` or PDF file as supplied without validating its contents\. It does not fetch or verify external destinations\.

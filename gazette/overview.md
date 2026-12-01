@@ -5,7 +5,7 @@ description: "Gazette publishes a body of thought from the whole to its parts, a
 
 <a id="gazette&#45;developer&#45;guide"></a>
 
-Gazette publishes a body of thought from the whole to its parts, and makes that structure what readers, search, feeds, JSON\-LD and `llms.txt` index\. This guide is for developers who build an editor integration, extend a Theme or embed Gazette in an application: the Rust compiler resolves content, relationships and addresses once for the CLI, agent server, editors and SDKs\. Among the products [RawThoughts](https://rawthoughts.in/) builds, Gazette carries approved work outward, and it works as a product of its own\.
+Gazette publishes a body of thought from the whole to its parts, and makes that structure what readers, search, feeds, JSON\-LD and `llms.txt` index\. This guide is for developers who build an editor integration, extend a Theme or embed Gazette in an application\. The Rust compiler resolves content, relationships and addresses once, and the CLI, agent server, editors and SDKs all use that result\. Among the products [RawThoughts](https://rawthoughts.in/) builds, Gazette carries approved work outward, and it works as a product of its own\.
 
 To write and preview a publication, start with [Your first publication](https://rawthoughts.in/gazette/first-publication/)\.
 
@@ -57,7 +57,7 @@ Check a complete configuration from Node and locate a field in its source\.
 
 Use [local rendering](/gazette/local-rendering) to build or inspect site files and [preview](/gazette/preview) to serve them locally\. See [routing](/gazette/routing), [links and crossings](/gazette/links-and-crossings), [feeds](/gazette/feeds), [JSON\-LD](/gazette/json-ld) and [deployment files](/gazette/deployment-output) for what Gazette emits\. To update a configured destination, follow [output materialization](/gazette/output-materialization)\.
 
-Integrations that prepare public output also need [policy checks](/gazette/policy-checks), [disclosure checks](/gazette/output-disclosure) and [delivery observation](/gazette/delivery)\. These operations are separate from ordinary analysis and rendering\.
+Integrations that prepare public output also need [policy checks](/gazette/policy-checks), [disclosure checks](/gazette/output-disclosure) and [checks of the served site](/gazette/delivery)\. These operations are separate from ordinary analysis and rendering\.
 
 Use `gazette schema` to print a declaration schema, and `gazette <command> --help` for command inputs and permissions\.
 
