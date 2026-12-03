@@ -29,9 +29,9 @@ A contribution must preserve the repository's existing ownership boundaries and 
 - keep tests, fixtures, and benchmarks outside production source modules;
 - document invariants, failure semantics, and non\-obvious use with native language documentation;
 - avoid compatibility layers for formats that have never been released;
-- keep the record of where third\-party material came from, with its applicable notices\.
+- preserve third\-party provenance and applicable notices\.
 
-Architecture tests are appropriate when the dependency boundary is itself the behavioral invariant\. Test the behavior itself; a test that only asserts a particular helper call or source spelling is not enough\.
+Architecture tests are appropriate when the dependency boundary is itself the behavioral invariant\. Tests that only assert a particular helper call or source spelling are not sufficient evidence\.
 
 For the technical starting point, read [Pale architecture](/pale/architecture) and [Source layout](/pale/source-layout)\. The latter gives the dependency boundaries, contract generator and component\-specific build conventions\.
 

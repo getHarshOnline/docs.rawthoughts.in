@@ -27,7 +27,7 @@ The recipe runs native Ollama on the host and fixes Graphiti with Neo4j for memo
 
 RawFish's `RAWFISH_LLM_*` fields and Graphiti's `OPENAI_*` fields configure separate clients\. An adapter must preserve that separation\. An unknown external model price is `cost_unavailable`, not zero\.
 
-## Turn on authentication for a source build {#authentication-changes-are-a-developer-deployment-concern}
+## Authentication changes are a developer deployment concern {#authentication-changes-are-a-developer-deployment-concern}
 
 The local Docker recipe fixes `AUTH_ENABLED=false` and exposes ports only on loopback\. An auth\-enabled source build requires:
 

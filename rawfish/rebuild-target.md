@@ -46,13 +46,13 @@ Statistical changes go through guarded JSON Patch requests that carry the settin
 
 When reusing examples from this prototype, account for these differences:
 
-- Launch exposes `paste`, `cached`, `live` and `graph` source markers, and the backend admits all four names in `source_context`, while the target below admits pasted text only\. The other three markers connect no upload, cache, feed or graph import\.
+- Launch exposes `paste`, `cached`, `live` and `graph` source markers, and the backend admits all four names in `source_context`, while the target below admits pasted text only\. The markers do not establish working admitted connectors for the other modes\.
 - The backend retains both the generic comparison endpoint and `/<use_case_id>/simulation/<sim_id>/statistical-config/compare`; the target has one generic comparison surface\.
 - The cockpit is not fully manifest\-only: Launch branches on lane id for presets and parser identity, and the run store branches for parser identity, creator\-versus\-policy scenario payloads and the two policy stakeholder fallbacks\. A genuinely distinct new lane therefore needs cockpit work and tests in this tree; the target removes those lane\-id branches\.
 - The creator runner writes a deterministic completion marker instead of executing an agent swarm\. Its report generator consumes the scenario and segment identities/types, not the evidence catalog or the workbench's cohort statistical settings\. Its report can use a real model without becoming evidence of agent interactions or the effect of those settings\.
 - The current **Reseed variant** control updates the same pre\-start run and appends a settings lineage snapshot\. It does not fork a separately executable run\. The comparison endpoint compares those settings, then reports findings\-subject presence without reading and validating both reports\. The displayed findings buckets are not a report comparison\.
 - The cockpit supplies an expected hash for **Save patch**, but the backend accepts patches without it\. The seed\-only reseed path does not require an expected hash either\. Both routes reject `starting`, `running`, `completed` and `reported` phases, but omit `failed` from that phase check\. The cockpit freezes failed runs too; the API's failed\-run mutation gap remains\.
-- Report JSON reads validate the adapter schema without rechecking the language guard, the recorded digest \(the hash that identifies the report's exact bytes\) or the embedded run identity\. Report JSON, Markdown and metadata are separate writes; a readable JSON file can survive a later publication failure\.
+- Report JSON reads validate the adapter schema without rechecking the language guard, recorded digest or embedded run identity\. Report JSON, Markdown and metadata are separate writes; a readable JSON file can survive a later publication failure\.
 
 Use the target sections above for the rebuild's requirements\. The [prototype architecture](/rawfish/architecture) follows its current calls and stored results\. Keep the two versions separate when testing or explaining them\.
 
@@ -69,7 +69,7 @@ Use the target sections above for the rebuild's requirements\. The [prototype ar
 
 ## Run ownership and transitions {#run-ownership-and-transitions}
 
-The Rust SDK is the rebuild's common implementation for the standalone application, an embedded host and an optional service\. Pale links it as a normal crate dependency, without a RawFish source submodule\. Thin Python and TypeScript SDKs expose the same operations\.
+These requirements describe the rebuild, not the Flask prototype\. The Rust SDK is the common implementation for the standalone application, an embedded host and an optional service\. Pale links it as a normal crate dependency, without a RawFish source submodule\. Thin Python and TypeScript SDKs expose the same operations\.
 
 The run operations check and record each transition\. An accepted request creates one run identity\. Execution and cancellation check that run's current generation and revision, and retries recover its recorded result\. A generation distinguishes a new preparation of the run from an earlier attempt; the revision identifies the state a particular change expects\.
 
@@ -142,7 +142,7 @@ Preflight shows a token range with its basis, for example “350,000–470,000 t
 
 ## Cockpit capability placement {#cockpit-capability-placement}
 
-This table gives the rebuild's 47 intended placements\. A control appears only after its operation, permitted inputs and result checks work\. Zep references identify the source mechanism; the graph\-store choice waits for a measured local run\.
+This table gives the rebuild's 47 intended placements\. It does not advertise existing endpoints\. A control appears only after its operation, permitted inputs and result checks work\. Zep references identify the source mechanism; the graph\-store choice waits for a measured local run\.
 
 | Capability | Place and expected behaviour |
 | --- | --- |
@@ -223,7 +223,7 @@ The cases below belong with the implementation they check\. Record the source re
 
 ## Cockpit route and workbench contracts {#cockpit-route-and-workbench-contracts}
 
-These are rebuild requirements; [architecture](/rawfish/architecture) describes how the retained prototype differs\.
+These are rebuild requirements\. The retained prototype differs as described in [architecture](/rawfish/architecture); the API and durable receipts below are not a claim that those requirements are implemented\.
 
 ### Two browser routes {#two-browser-routes}
 
@@ -267,7 +267,7 @@ Sharing is a command, not a route or a mode of the environment chip, which only 
 
 The statistical workbench sits in Cohorts, between the cohort map and preflight\. It resolves the lane declarations, operator edits and locks, admitted priors, salts and seeds into one configuration\. Preflight, preparation, execution, reports and comparison all consume that configuration, so none can silently make a different choice\.
 
-The operator sees the proposed agents and cohorts in relation to the graph\. Each admitted control has a slider and an exact numeric input, alongside its provenance \(where the value came from\), default basis, validity scope, uncertainty and lock\. An admitted prior also shows its weight and source\.
+The operator sees the proposed agents and cohorts in relation to the graph\. Each admitted control has a slider and an exact numeric input, alongside its provenance, default basis, validity scope, uncertainty and lock\. An admitted prior also shows its weight and source\.
 
 Save explains which fields change\. Save and re\-seed explains what is recomputed and creates a variant; comparison keeps that changed configuration apart from ensemble members, which repeat one configuration under different seeds\. An impact estimate appears only when compatible evidence exists\.
 
@@ -295,7 +295,7 @@ Each value shows its provenance as a chip, beside its validity, and the two neve
 
 The workbench value flags sit beside it \(separate from flags qualifying the report’s evidence and claims\): prior weights that do not sum as declared, a value in a narrow region of prior support, a value outside a registered evidence range \(unavailable without a calibration record\), a value beyond the attached prior, and a cohort locked against reseeding\. A preset creates no sixth provenance value\.
 
-The footer has two separate commands\. **Save** stores a revision before the start without reseeding\. **Save and re\-seed** forks a statistical variant run, with two scopes: re\-seed all unlocked cohorts, or use a new run seed\. Before either, the editor shows a one\-line, field\-level diff, and before re\-seeding it also names the unchanged cohorts, the seed and lock effects and the fact that a new variant will be created; the server returns the lineage identity, the forked run and the authoritative receipt: the durable record of the request and its outcome, set out in [The mutation receipt](#the-mutation-receipt)\. The accepted single\-cohort derivation takes entropy from the canonical hash of the variant’s ordinal, bound to the exact base configuration and target cohort\. Replaying the same ordinal must reproduce that cohort\-only variant while every other cohort stays bit\-identical\. Its canonical bytes, journal fields and fixtures still need to be fixed and proved; until then the command and control remain unavailable\.
+The footer has two separate commands\. **Save** stores a revision before the start without reseeding\. **Save and re\-seed** forks a statistical variant run, with two scopes: re\-seed all unlocked cohorts, or use a new run seed\. Before either, the editor shows a one\-line, field\-level diff, and before re\-seeding it also names the unchanged cohorts, the seed and lock effects and the fact that a new variant will be created; the server returns the authoritative receipt, lineage identity and forked run\. The accepted single\-cohort derivation takes entropy from the canonical hash of the variant’s ordinal, bound to the exact base configuration and target cohort\. Replaying the same ordinal must reproduce that cohort\-only variant while every other cohort stays bit\-identical\. Its canonical bytes, journal fields and fixtures still need to be fixed and proved; until then the command and control remain unavailable\.
 
 For Save and Save and re\-seed, test the control’s readiness, submit the request and independently read back its exact durable result\. The editor keeps HTTP acceptance separate from a saved change\.
 
@@ -308,7 +308,7 @@ For Save and Save and re\-seed, test the control’s readiness, submit the reque
 
 The variant strip may look like the ensemble chips, but the meaning differs: ensemble members replay one configuration under different member seeds, while variants are different configurations\. Each chip shows the base run, the forked run and the lineage record apart, with a settings\-hash prefix, the seed and the reseed scope; selecting one makes it the subject of comparison without altering it, and the strip's plus command opens the editor for a new prospective variant\. Findings in data mode compares base and variant settings separately from report evidence, keeps present, missing and corrupted evidence in separate buckets, and never takes an absent row to mean two runs are equal\. Sharing uses the canonical run link; focusing a variant is a bounded identifier inside the shell, never uploaded configuration\.
 
-An impact preview renders only from a compatible, typed, lane\-scoped sensitivity result bound to its source run, settings hash, varied field, method, perturbation, metric, scope and digest\. Otherwise it says \"No compatible impact estimate available\.\" and never estimates from a slider position, cached prose or a field name\. Every preview is after the run only; co\-occurrence rather than cause unless a separately admitted method proves more; qualified by its method, kernel, perturbation and scope; one\-at\-a\-time when the analysis is; and passed through the language guard, with a receipt over the exact rendered text\. That receipt proves only that the guard's versioned lexical rules ran\.
+An impact preview renders only from a compatible, typed, lane\-scoped sensitivity result bound to its source run, settings hash, varied field, method, perturbation, metric, scope and digest\. Otherwise it says \"No compatible impact estimate available\.\" and never estimates from a slider position, cached prose or a field name\. Every preview is after the run only; co\-occurrence rather than cause unless a separately admitted method proves more; qualified by its method, kernel, perturbation and scope; one\-at\-a\-time when the analysis is; and passed through the language guard, with a receipt over the exact rendered text\. That receipt proves only that the guard's versioned lexical rules ran, not that the preview is true, correct, causal or free of prediction\.
 
 The workbench will not: rerun sensitivity while a slider moves, use unsupported causal or predictive wording, offer any way round scale admission, tag acts live without an admitted capability, show policy\-only drift in the creator lane, edit the fixed interquartile\-mean aggregator, store an active\-hours preset name in place of resolved hours, time zone and daylight\-saving policy, show any upload, live, cached, browser, sensitive or graph control in the paste\-only first version, or push scenario counterfactuals or trait edits through statistical reseed\.
 
@@ -387,7 +387,7 @@ Exercise request replay and rebuilding the derived JSON for both Save and re\-se
 
 ## Names and storage cutover {#names-and-storage-cutover}
 
-These are requirements for the rebuild and its selected release candidate\. Existing prototype names and stores require an explicit migration\.
+These are requirements for the rebuild and its selected release candidate\. Existing prototype names and stores require an explicit migration; this contract does not report that cutover as completed\.
 
 ### The canonical names {#the-canonical-names}
 

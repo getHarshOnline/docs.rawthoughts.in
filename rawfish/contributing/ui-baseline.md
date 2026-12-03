@@ -5,11 +5,11 @@ description: "Build cockpit screens from shared tokens and primitives."
 
 <a id="rawfish&#45;ui&#45;contract"></a>
 
-Build cockpit screens from shared tokens and primitives\. Screen files arrange those components; the components own color, type, spacing and state\. Use this contract when changing the prototype UI; the fresh rebuild chooses its own design\.
+Build cockpit screens from shared tokens and primitives\. Screen files arrange those components; the components own color, type, spacing and state\. Use this contract when changing the prototype UI\. Its rules do not choose the fresh rebuild's design\.
 
 ## The six rules {#the-six-rules}
 
-Each rule exists because a screen built without a shared system fails in a predictable way\. The numbers are stable: code and gates cite them\.
+Each rule exists because a screen built without a shared system breaks it in a predictable way\. The numbers are stable: code and gates cite them\.
 
 ### 1\. Spacing belongs to a primitive, so text never collides {#1-spacing-belongs-to-a-primitive-so-text-never-collides}
 
@@ -131,4 +131,4 @@ These static checks enforce the listed source constraints\. They do not establis
 5. No disabled control lacks a visible reason beside it\.
 6. The console is at most 40 pixels tall unless a run is streaming, and there is no graph pane on Scenario\.
 
-This is the prototype's UI manual\. [The product contract](/rawfish/rebuild-target) sets the fresh rebuild's target apart from this tree's current departures, and [the architecture](/rawfish/architecture) describes the current codebase\.
+This is the proof\-of\-concept UI manual\. The fresh rebuild's target and this tree's current departures are separated in [the product contract](/rawfish/rebuild-target), and the current codebase is described in [the architecture](/rawfish/architecture)\.

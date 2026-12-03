@@ -1,11 +1,11 @@
 ---
 title: "Using RawFish"
-description: "This walkthrough is for developers working in a RawFish reference-prototype checkout."
+description: "This walkthrough is for developers with the actual RawFish reference-prototype checkout."
 ---
 
 <a id="using&#45;rawfish"></a>
 
-This walkthrough is for developers working in a RawFish reference\-prototype checkout\. It covers local startup, model and memory configuration, one complete Creator session and shutdown\. For editable source, use [the repository setup](/rawfish/prototype#build-and-test); [the runbook](/rawfish/runbook) holds authentication and integration checks, and [architecture](/rawfish/architecture) explains the implementation\. The [rebuild contract](/rawfish/rebuild-target) describes the planned replacement\.
+This walkthrough is for developers with the actual RawFish reference\-prototype checkout\. It covers local startup, model and memory configuration, one complete Creator session and shutdown\. For editable source, use [the repository setup](/rawfish/prototype#build-and-test); [the runbook](/rawfish/runbook) holds authentication and integration checks, and [architecture](/rawfish/architecture) explains the implementation\. The [rebuild contract](/rawfish/rebuild-target) describes the planned replacement\.
 
 Work through a fictional creator announcement: enter the scenario, save a cohort setting, check the model and read a generated report\. Keep the run so you can compare it with a revised announcement\.
 
@@ -50,7 +50,7 @@ This recipe disables authentication and binds ports to loopback\. For changes to
 
 ## Configure the services {#configure-the-services}
 
-Configure the model that reads your scenario and writes its report, then choose how the prototype stores the world graph\. In Creator, choosing a model changes report generation; as the opening says, Simulate records completion without running agents\. Create the settings file in [local startup](#start-the-retained-local-stack) before applying these examples\.
+Configure the model that reads your scenario and writes its report, then choose how the prototype stores the world graph\. In Creator, choosing a model changes report generation\. The Simulate step still records completion without running agents\. Create the settings file in [local startup](#start-the-retained-local-stack) before applying these examples\.
 
 ## Choose the model that receives the input {#choose-the-model-that-receives-the-input}
 
@@ -193,7 +193,7 @@ The workbench also shows activity, influence and active hours, plus opinion\-dri
 
 <Note>
 
-**A saved setting is not an executed experiment\.** For Creator, the changed setting lands in configuration and completion metadata, and the report prompt does not read it\.
+**A saved setting is not an executed experiment\.** For Creator, this saves the changed setting in configuration and completion metadata\. The report prompt does not use that setting, so it is not a sentiment experiment\.
 
 </Note>
 
